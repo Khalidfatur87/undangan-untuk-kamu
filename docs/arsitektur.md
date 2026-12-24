@@ -41,3 +41,13 @@ Satu Cloudflare Worker (rencana) melayani semua klien. Untuk setiap link `/<slug
 2. Worker memeriksa izin, tipe berkas, ukuran, dan jumlah, lalu menyimpannya ke R2 dengan nama acak.
 3. Foto dikirim lewat Worker, sehingga ikut tertutup saat undangan kedaluwarsa.
 4. Penghapusan data undangan juga menghapus fotonya di R2.
+
+## Transisi dan animasi di aplikasi
+
+Berlaku untuk semua tema yang dibangun berikutnya. Contoh geraknya ada di `docs/konsep-tema/index.html`.
+
+- Pembuka: setiap tema punya cara terbuka sendiri (pintu, tirai, kabut, kartu, kaca), selesai dalam 2,5 detik.
+- Antarbagian: isi muncul bertahap saat digulir, dengan gerak yang sesuai temanya.
+- Gerak halus: daun, kelopak, kabut, atau air berjalan pelan di latar dan tidak menutupi tulisan.
+- Ringan: hanya memakai `transform` dan `opacity`; efek buram punya cadangan panel polos; animasi berhenti saat bagiannya tidak terlihat.
+- Tamu yang menyalakan mode kurangi gerak langsung melihat isi undangan tanpa animasi.
