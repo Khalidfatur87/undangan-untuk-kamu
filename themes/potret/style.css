@@ -1,8 +1,8 @@
 /* Lapisan warna lembut di belakang teks. 82% menjaga teks putih tetap terbaca di atas foto terang. */
-body{--lapis:color-mix(in srgb,var(--latar) 82%,transparent);font-size:1.0625rem;line-height:1.55;text-align:center}
+body{--lapis:color-mix(in srgb,var(--latar) 82%,transparent);font-size:calc(1.0625rem*var(--skala-isi));line-height:1.55;text-align:center}
 h1,h2{font-family:var(--font-judul);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(3rem,15vw,6rem)}
-h2{font-size:clamp(2rem,9vw,2.75rem);margin-bottom:16px}
+h1{font-size:calc(clamp(3rem,15vw,6rem)*var(--skala-judul))}
+h2{font-size:calc(clamp(2rem,9vw,2.75rem)*var(--skala-judul));margin-bottom:16px}
 p{margin:0 0 14px}
 button,.tombol{display:inline-block;font-weight:600;background:var(--teks);color:var(--latar);border:0;border-radius:99px;padding:.8em 1.7em;text-decoration:none}
 

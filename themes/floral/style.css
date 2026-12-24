@@ -1,8 +1,8 @@
 /* Satu kolom seperti kartu undangan. */
-body{font-weight:500;font-size:1.15rem;line-height:1.6;text-align:center}
+body{font-weight:500;font-size:calc(1.15rem*var(--skala-isi));line-height:1.6;text-align:center}
 h1,h2{font-family:var(--font-judul);font-weight:400;color:var(--utama);margin:.2em 0;line-height:1.25}
-h1{font-size:clamp(3rem,15vw,4.5rem)}
-h2{font-size:2.4rem}
+h1{font-size:calc(clamp(3rem,15vw,4.5rem)*var(--skala-judul))}
+h2{font-size:calc(2.4rem*var(--skala-judul))}
 button,.tombol{font-weight:700;font-size:1.05rem;background:var(--utama);color:#fff;border:0;border-radius:99px;padding:.7em 1.6em;text-decoration:none;display:inline-block}
 
 #sampul{background:radial-gradient(circle,var(--kartu) 30%,color-mix(in srgb,var(--utama) 18%,var(--kartu)));display:flex;transition:transform 1s ease,visibility 1s}

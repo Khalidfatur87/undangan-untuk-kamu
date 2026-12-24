@@ -5,6 +5,7 @@ import { renderUndangan } from '../shared/render.js';
 import { periksaUndangan } from '../shared/validasi.js';
 import { TEMA } from '../themes/index.js';
 import { tangani } from '../scripts/dev.js';
+import { FONT, PASANGAN_FONT, skalaFont } from '../shared/font.js';
 
 const folder = new URL('../data/', import.meta.url);
 const semua = readdirSync(folder).map((f) => [f, JSON.parse(readFileSync(new URL(f, folder), 'utf8'))]);
@@ -52,6 +53,19 @@ test('warna dan urutan bagian mengikuti data', () => {
   assert.ok(!hasil.includes('bagian-mempelai'));
 });
 
+test('semua pasangan font bisa dipakai di semua tema', () => {
+  for (const tema of idTema) for (const font of Object.values(PASANGAN_FONT)) {
+    const hasil = renderUndangan({ ...contoh(), tema, tampilan: { font, ukuranJudul: 'besar' } });
+    assert.ok(hasil.includes(`--font-judul:&quot;${font.judul}&quot;`));
+    assert.ok(hasil.includes(`family=${FONT[font.isi].url}`.replaceAll('&', '&amp;')));
+  }
+});
+
+test('ukuran judul bawaan tidak berubah', () => {
+  assert.equal(skalaFont('Marcellus', 'Marcellus'), 1);
+  assert.ok(skalaFont('Italianno', 'Marcellus') > 1);
+});
+
 test('foto klien tampil di semua tema', () => {
   const data = contoh();
   data.fotoSampul = 'https://foto.example/sampul.webp';
@@ -79,6 +93,9 @@ test('data yang salah ditolak dengan pesan jelas', () => {
     [(d) => { d.galeri = [{ src: '//jahat.example/a.jpg', alt: 'x' }]; }, /^galeri\[0\]\.src/],
     [(d) => { d.tampilan = { warna: { utama: 'red;}' } }; }, /^tampilan\.warna/],
     [(d) => { d.tampilan = { font: { judul: 'toString' } }; }, /^tampilan\.font/],
+    [(d) => { d.tampilan = { font: { isi: 'Great Vibes' } }; }, /^tampilan\.font\.isi/],
+    [(d) => { d.tampilan = { font: { menu: 'Lora' } }; }, /^tampilan\.font\.menu/],
+    [(d) => { d.tampilan = { ukuranJudul: 'raksasa' }; }, /^tampilan\.ukuranJudul/],
     [(d) => { d.tampilan = { urutan: ['rsvp', 'rsvp'] }; }, /^tampilan\.urutan/],
   ];
   assert.deepEqual(periksaUndangan(contoh(), idTema), []);

@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--latar);color:var(--teks);font-family:var(--font-isi);overflow-wrap:break-word}
+body{margin:0;font-synthesis:none;background:var(--latar);color:var(--teks);font-family:var(--font-isi);overflow-wrap:break-word}
 html.terkunci{overflow:hidden}
 main:focus{outline:none}
 button,input,select{font:inherit}

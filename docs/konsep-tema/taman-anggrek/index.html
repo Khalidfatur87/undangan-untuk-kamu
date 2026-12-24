@@ -3,18 +3,18 @@
 <title>Taman Anggrek</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Italianno&family=Figtree:wght@400;600&display=swap">
 <style>
-:root{--tinta:#5b4630;--emas:#a98a5b;--kertas:#fdf9f1}
+:root{--fj:Marcellus,Georgia,serif;--fh:Italianno,cursive;--fi:Figtree,system-ui,sans-serif;--sj:1;--sh:1;--si:1;--tinta:#5b4630;--emas:#a98a5b;--kertas:#fdf9f1}
 *{box-sizing:border-box}
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
-body{margin:0;background:#e6dac5;color:var(--tinta);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+body{margin:0;background:#e6dac5;color:var(--tinta);font:400 calc(16px*var(--si))/1.6 var(--fi)}
 .hp{position:relative;max-width:480px;margin:auto;height:100vh;height:100dvh;overflow:hidden;container-type:size;background:#f3ead9;box-shadow:0 0 60px #5b463033}
 .isi{--u:min(1cqw,.5cqh);position:absolute;inset:0;overflow:hidden;visibility:hidden;clip-path:inset(13% 19% 22% 19% round 30cqw 30cqw 0 0);transform:scale(.84)}
 .terbuka .isi{visibility:visible;clip-path:inset(0% 0% 0% 0% round 0cqw 0cqw 0 0);transform:none;transition:clip-path 1.35s cubic-bezier(.65,0,.2,1) .95s,transform 2s cubic-bezier(.4,0,.15,1) .4s}
 .latar{position:absolute;inset:-4%;background:url(latar-ukiran.webp) 42% 50%/cover;transform:translate(calc(var(--x,0)*-6px),calc(var(--y,0)*-6px))}
 .terbuka .latar{transform:scale(1.5);transition:transform 2.4s cubic-bezier(.5,0,.2,1)}
 .latar::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 50% at 50% 42%,#fdf9f1a0,#fdf9f100 75%),linear-gradient(#f6eddc40,#ecd9c566)}
-h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.05}
-.tulis{font:400 30px/1 Italianno,cursive;color:#8a6b3f}
+h1,h2{font-family:var(--fj);font-weight:400;margin:0;line-height:1.05}
+.tulis{font:400 calc(30px*var(--sh))/1.05 var(--fh);color:#8a6b3f}
 /* sampul */
 .sampul,.panel{touch-action:none}
 .sampul{--u:min(1cqw,.47cqh);position:absolute;inset:0;pointer-events:none}
@@ -28,9 +28,9 @@ h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1
 .terbuka .kiri{transform:rotateY(-108deg)}.terbuka .kanan{transform:rotateY(108deg)}
 .terbuka .panel>.teks{opacity:0;transform:translateY(-14px) scale(.96);transition:opacity .38s,transform .45s ease-in}
 .panel>.teks{position:absolute;inset:16.5% 12% auto;text-align:center;display:grid;justify-items:center;gap:1.1cqh}
-.panel h1{font-size:min(14.5cqw,7.6cqh)}.panel h1 i{display:block;font:400 min(11cqw,5cqh)/1 Italianno,cursive;color:#a98a5b}
-.tamu{margin:.6cqh 0 0;font-size:14px;line-height:1.45}.tamu b{display:block;font-size:17px;font-weight:600}
-button{font:600 15px Figtree,sans-serif;color:#fff;background:#7a5b38;border:0;border-radius:99px;padding:13px 26px;cursor:pointer;position:relative;z-index:9}
+.panel h1{font-size:calc(min(14.5cqw,7.6cqh)*var(--sj))}.panel h1 i{display:block;font:400 calc(min(11cqw,5cqh)*var(--sh))/1 var(--fh);color:#a98a5b}
+.tamu{margin:.6cqh 0 0;font-size:calc(14px*var(--si));line-height:1.45}.tamu b{display:block;font-size:calc(17px*var(--si));font-weight:600}
+button{font:600 calc(15px*var(--si)) var(--fi);color:#fff;background:#7a5b38;border:0;border-radius:99px;padding:13px 26px;cursor:pointer;position:relative;z-index:9}
 button:focus-visible{outline:3px solid #7a5b38;outline-offset:3px}
 /* bunga: span = letak dan gerak buka, img = goyang pelan */
 .b{position:absolute;width:var(--w);left:var(--l,auto);bottom:var(--b);pointer-events:none;transition:transform .5s ease-out;transform:translate(calc(var(--x,0)*var(--d,4)*1px),calc(var(--y,0)*var(--d,4)*.6px))}
@@ -50,12 +50,22 @@ button:focus-visible{outline:3px solid #7a5b38;outline-offset:3px}
 .gulir::-webkit-scrollbar{display:none}
 .bingkai{position:relative;width:64cqw;height:44cqh;border-radius:50cqw 50cqw 14px 14px;border:7px solid var(--kertas);outline:1.5px solid var(--emas);outline-offset:5px;background:url(latar-ukiran.webp) 60% 30%/260%;display:grid;place-items:center;box-shadow:0 14px 30px #5b463040;}.foto{position:relative;margin-bottom:4cqh}.gulir p,.gulir h2{position:relative;z-index:2}
 .bingkai span{background:#fdf9f1ee;padding:8px 16px;border-radius:99px;font-size:14px}
-.gulir h2{font-size:min(12cqw,48px)}
+.gulir h2{font-size:calc(min(12cqw,48px)*var(--sj))}
 .kartu{background:var(--kertas);border:1px solid #d9c6a3;border-radius:22px;padding:30px 24px;width:76cqw;box-shadow:0 12px 28px #5b463026;position:relative;z-index:2}
-.kartu p{margin:6px 0 0}.kartu h2{font-size:min(7.2cqw,32px)}.kartu hr{border:0;border-top:1px solid #d9c6a3;margin:20px 0}
+.kartu p{margin:6px 0 0}.kartu h2{font-size:calc(min(7.2cqw,32px)*var(--sj))}.kartu hr{border:0;border-top:1px solid #d9c6a3;margin:20px 0}
 .muncul{opacity:0;translate:0 22px;transition:opacity .9s var(--j,0s),translate .9s cubic-bezier(.2,.7,.2,1) var(--j,0s)}.mekar .muncul{opacity:1;translate:0 0}.muncul+.muncul{--j:.18s}.muncul+.muncul+.muncul{--j:.36s}
 .tabur{position:absolute;left:50%;top:44%;width:20px;pointer-events:none;opacity:0}
 .ulang{background:none;color:#7a5b38;border:1px solid #c9ad7c;margin-top:18px;padding:11px 22px}
+/* pemilih font, hanya untuk contoh ini */
+.pilih button{font:600 15px Figtree,sans-serif}
+.aa{position:absolute;right:12px;top:12px;z-index:20;padding:0;width:46px;height:46px;font:400 20px Marcellus,serif;background:#fdf9f1;color:#5b4630;border:1px solid #c9ad7c;box-shadow:0 3px 10px #5b463030}
+.pilih{position:absolute;inset:auto 0 0;z-index:21;background:#fdf9f1;border-top:1px solid #d9c6a3;border-radius:20px 20px 0 0;padding:16px 16px 20px;box-shadow:0 -10px 30px #5b463033;max-height:62cqh;overflow:auto;overscroll-behavior:contain}
+.pilih[hidden]{display:none}.pilih fieldset{border:0;margin:0 0 14px;padding:0;display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}.pilih .uk{grid-template-columns:repeat(3,1fr)}
+.pilih legend{font:600 14px Figtree,sans-serif;margin-bottom:8px;padding:0}
+.pilih label{position:relative;display:grid;place-content:center;text-align:center;min-height:46px;border:1px solid #dccbab;border-radius:12px;padding:6px;cursor:pointer;font:400 14px/1.3 Figtree,sans-serif}
+.pilih label b{font-weight:400;font-size:24px;line-height:1.25;white-space:nowrap}
+.pilih input{position:absolute;opacity:0}.pilih label:has(:checked){border-color:#7a5b38;box-shadow:inset 0 0 0 1px #7a5b38;background:#f4ead6}.pilih label:has(:focus-visible){outline:3px solid #7a5b38;outline-offset:2px}
+.pilih button{width:100%}
 @media(prefers-reduced-motion:reduce){*,.hp *,.b img,.kel{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.kel{display:none}}
 </style></head><body>
 <main class="hp" id="hp">
@@ -95,6 +105,10 @@ button:focus-visible{outline:3px solid #7a5b38;outline-offset:3px}
  <span class="b" style="--w:calc(84*var(--u));left:calc(50% - 42.0*var(--u));--b:calc(-6*var(--u));--d:14;--ke:0cqw;--kb:70cqh;--o:50% 100%;--f:1;--s:7s;--t:0.1s"><img src="buket-tengah.webp" alt=""></span>
 </div>
 <img class="kel" src="kelopak.webp" alt="" style="left:16%;animation-delay:-2s"><img class="kel" src="kelopak.webp" alt="" style="left:80%;width:17px;animation-delay:-7s;animation-duration:16s"><img class="kel" src="kelopak.webp" alt="" style="left:5%;width:15px;animation-delay:-11s;animation-duration:18s">
+<button class="aa" id="aa" type="button" aria-label="Pilih font" aria-expanded="false" aria-controls="pilih">Aa</button>
+<form class="pilih" id="pilih" hidden><fieldset id="psg"><legend>Gaya font</legend></fieldset>
+<fieldset class="uk" id="uk"><legend>Ukuran nama</legend><label><input type="radio" name="u" value=".85">Kecil</label><label><input type="radio" name="u" value="1" checked>Normal</label><label><input type="radio" name="u" value="1.15">Besar</label></fieldset>
+<button type="button" id="selesai">Selesai</button></form>
 </main>
 <script>
 const $=i=>document.getElementById(i),hp=$('hp'),g=$('gulir'),sampul=$('sampul'),bagian=[...g.querySelectorAll('section')];
@@ -108,4 +122,16 @@ $('buka').onclick=()=>{hp.classList.add('terbuka');sampul.inert=true;if(!diam)ta
  jeda=setTimeout(()=>{g.inert=false;g.focus({preventScroll:true});mata=new IntersectionObserver(e=>e.forEach(i=>i.isIntersecting&&i.target.classList.add('mekar')),{root:g,threshold:.35});bagian.forEach(s=>mata.observe(s));},diam?0:1150)};
 $('ulang').onclick=()=>{clearTimeout(jeda);mata?.disconnect();g.inert=true;g.scrollTop=0;bagian.forEach(s=>s.classList.remove('mekar'));hp.classList.remove('terbuka');sampul.inert=false;$('buka').focus({preventScroll:true})};
 if(!diam)hp.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=hp.getBoundingClientRect();hp.style.setProperty('--x',((e.clientX-r.left)/r.width*2-1).toFixed(2));hp.style.setProperty('--y',((e.clientY-r.top)/r.height*2-1).toFixed(2))});
+// pemilih font: nama, [judul, ukuran tampak], [hiasan, ukuran tampak dibanding Italianno], isi. Sama dengan PASANGAN_FONT di shared/font.js
+const GAYA=[['Anggun',['Marcellus',1],['Italianno',1],'Figtree'],['Romantis',['Great Vibes',1.2],['Great Vibes',.83],'Cormorant Garamond'],['Klasik',['Playfair Display',.95],['Pinyon Script',.83],'Lora'],['Megah',['Cinzel',.82],['Alex Brush',.83],'Cormorant Garamond'],['Manis',['Dancing Script',1.1],['Dancing Script',.76],'Nunito Sans'],['Modern',['Poppins',.92],['Allura',.86],'Poppins']];
+const kutip=n=>`"${n}",serif`;
+GAYA.forEach((v,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="radio" name="g" value="${i}" ${i?'':'checked'}><b></b>${v[0]}`;const b=l.querySelector('b');b.textContent='Raka & Sekar';b.style.cssText=`font-family:${kutip(v[1][0])};font-size:${20*v[1][1]}px`;$('psg').append(l)});
+function gantiFont(){const f=$('pilih'),v=GAYA[+f.elements.g.value],s=document.documentElement.style;s.setProperty('--fj',kutip(v[1][0]));s.setProperty('--fh',kutip(v[2][0]));s.setProperty('--fi',kutip(v[3]));s.setProperty('--sj',v[1][1]*f.elements.u.value);s.setProperty('--sh',v[2][1]);s.setProperty('--si',/^Corm/.test(v[3])?1.15:1)}
+$('pilih').onchange=gantiFont;
+let fontDimuat;
+function lembar(buka){$('pilih').hidden=!buka;$('aa').setAttribute('aria-expanded',buka);if(!buka){$('aa').focus({preventScroll:true});return}
+ if(!fontDimuat){fontDimuat=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;700&family=Playfair+Display&family=Pinyon+Script&family=Lora:wght@400;600&family=Cinzel&family=Alex+Brush&family=Dancing+Script&family=Nunito+Sans:wght@400;600&family=Poppins:wght@400;600&family=Allura&display=swap';document.head.append(l)}
+ $('pilih').elements.g[+$('pilih').elements.g.value].focus({preventScroll:true})}
+$('aa').onclick=()=>lembar($('pilih').hidden);$('selesai').onclick=()=>lembar(false);
+$('pilih').addEventListener('keydown',e=>e.key==='Escape'&&lembar(false));
 </script></body></html>

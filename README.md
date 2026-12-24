@@ -28,7 +28,8 @@ Butuh Node.js 20 atau lebih baru, tanpa instalasi paket.
 Salin salah satu berkas di `data/`, lalu ganti isinya. `slug` harus sama dengan nama berkas. Bagian `tampilan` opsional:
 
 - `warna`: `latar`, `teks`, `utama`, `aksen`, `kartu`. Tulisan tombol selalu putih, jadi `utama` sebaiknya gelap.
-- `font`: `judul`, `isi`. Pilihannya ada di `shared/font.js`.
+- `font`: `judul`, `isi`, dan `hiasan` (jika temanya memakai huruf hiasan). Pilihan font dan pasangan siap pakainya ada di `shared/font.js`.
+- `ukuranJudul`: `kecil`, `normal`, atau `besar`.
 - `urutan`: `mempelai`, `hitungMundur`, `acara`, `galeri`, `rsvp`. Bagian yang tidak ditulis akan disembunyikan.
 
 Foto opsional: `fotoSampul`, `foto` pada tiap mempelai, dan `galeri` (`src` dan `alt`). Isinya alamat foto, bukan berkas fotonya. `fotoSampul` berupa link https juga menjadi gambar pratinjau WhatsApp.

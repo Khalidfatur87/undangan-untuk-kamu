@@ -1,7 +1,7 @@
 // Fungsi murni tanpa API khusus Node, supaya nanti bisa langsung dipakai Cloudflare Worker.
 import { html } from './html.js';
 import { BAGIAN, periksaUndangan } from './validasi.js';
-import { susunanFont, urlFont } from './font.js';
+import { skalaFont, susunanFont, urlFont } from './font.js';
 import { acaraPertama, tanggalPanjang } from './format.js';
 import { TEMA } from '../themes/index.js';
 
@@ -12,6 +12,7 @@ export function renderUndangan(data, { tamu } = {}) {
   const tema = TEMA[data.tema];
   const warna = { ...tema.warna, ...data.tampilan?.warna };
   const font = { ...tema.font, ...data.tampilan?.font };
+  if (!tema.font.hiasan) delete font.hiasan; // tidak semua tema punya huruf hiasan
   const urutan = (data.tampilan?.urutan ?? BAGIAN)
     .filter((b) => b !== 'galeri' || data.galeri?.length || data.contoh);
 
@@ -22,8 +23,9 @@ export function renderUndangan(data, { tamu } = {}) {
   const ringkasan = tamu ? `Kepada Yth. ${tamu}. ${tanggal}` : tanggal;
   const variabel = [
     ...Object.entries(warna).map(([k, v]) => `--${k}:${v}`),
-    `--font-judul:${susunanFont(font.judul)}`,
-    `--font-isi:${susunanFont(font.isi)}`,
+    ...Object.entries(font).map(([k, v]) => `--font-${k}:${susunanFont(v)}`),
+    `--skala-judul:${skalaFont(font.judul, tema.font.judul, data.tampilan?.ukuranJudul)}`,
+    `--skala-isi:${skalaFont(font.isi, tema.font.isi)}`,
   ].join(';');
 
   return html`<!DOCTYPE html>
@@ -39,7 +41,7 @@ export function renderUndangan(data, { tamu } = {}) {
 <meta property="og:type" content="website">
 ${data.fotoSampul?.startsWith('https://') && html`<meta property="og:image" content="${data.fotoSampul}">`}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${urlFont([font.judul, font.isi])}">
+<link rel="stylesheet" href="${urlFont(Object.values(font))}">
 <link rel="stylesheet" href="/shared/browser/dasar.css">
 <link rel="stylesheet" href="/themes/${data.tema}/style.css">
 <noscript><style>[data-sampul]{display:none!important}main{visibility:visible!important}</style></noscript>

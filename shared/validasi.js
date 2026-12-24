@@ -1,4 +1,4 @@
-import { FONT } from './font.js';
+import { fontUntuk, PERAN_FONT, UKURAN_JUDUL } from './font.js';
 import { ZONA } from './format.js';
 
 export const BAGIAN = ['mempelai', 'hitungMundur', 'acara', 'galeri', 'rsvp'];
@@ -53,15 +53,16 @@ export function periksaUndangan(data, idTema) {
     });
   } else salah.push('galeri: harus berupa daftar');
 
-  const { warna = {}, font = {}, urutan = BAGIAN } = data.tampilan ?? {};
+  const { warna = {}, font = {}, urutan = BAGIAN, ukuranJudul = 'normal' } = data.tampilan ?? {};
   for (const [k, v] of Object.entries(warna)) {
     cek(WARNA.includes(k), `tampilan.warna.${k}: tidak dikenal`);
     cek(/^#[0-9a-f]{6}$/i.test(v), `tampilan.warna.${k}: pakai format #a4495f`);
   }
   for (const [k, v] of Object.entries(font)) {
-    cek(['judul', 'isi'].includes(k), `tampilan.font.${k}: tidak dikenal`);
-    cek(Object.hasOwn(FONT, v), `tampilan.font.${k}: pilih ${Object.keys(FONT).join(', ')}`);
+    if (!PERAN_FONT.includes(k)) salah.push(`tampilan.font.${k}: tidak dikenal`);
+    else cek(fontUntuk(k).includes(v), `tampilan.font.${k}: pilih ${fontUntuk(k).join(', ')}`);
   }
+  cek(Object.hasOwn(UKURAN_JUDUL, ukuranJudul), `tampilan.ukuranJudul: pilih ${Object.keys(UKURAN_JUDUL).join(', ')}`);
   cek(
     Array.isArray(urutan) && urutan.every((b) => BAGIAN.includes(b)) && new Set(urutan).size === urutan.length,
     `tampilan.urutan: pilih dari ${BAGIAN.join(', ')} tanpa pengulangan`,
