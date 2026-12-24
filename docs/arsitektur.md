@@ -47,6 +47,7 @@ Satu Cloudflare Worker (rencana) melayani semua klien. Untuk setiap link `/<slug
 Berlaku untuk semua tema yang dibangun berikutnya. Contoh geraknya ada di `docs/konsep-tema/index.html`.
 
 - Pembuka: setiap tema punya cara terbuka sendiri (pintu, tirai, kabut, kartu, kaca), selesai dalam 2,5 detik.
+- Saat digulir: latar dan hiasan pinggir diam di tempat, hanya isi yang bergerak. Layar tidak boleh ikut tertarik di ujung atas atau bawah.
 - Antarbagian: isi muncul bertahap saat digulir, dengan gerak yang sesuai temanya.
 - Gerak halus: daun, kelopak, kabut, atau air berjalan pelan di latar dan tidak menutupi tulisan.
 - Ringan: hanya memakai `transform` dan `opacity`; efek buram punya cadangan panel polos; animasi berhenti saat bagiannya tidak terlihat.
