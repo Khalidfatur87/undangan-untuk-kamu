@@ -1,6 +1,6 @@
 import { html } from '../../shared/html.js';
 import { kelompokAcara, rentangJam } from '../../shared/format.js';
-import { fotoMempelai, formRsvp, hitungMundur } from '../../shared/komponen.js';
+import { fotoMempelai, formRsvp, hitungMundur, petaAcara } from '../../shared/komponen.js';
 
 const bunga = html`<svg class="bunga" viewBox="-60 -60 120 120" aria-hidden="true"><g class="kelopak">${
   [0, 72, 144, 216, 288].map((sudut) => html`<ellipse cy="-28" rx="17" ry="28" transform="rotate(${sudut})"/>`)
@@ -34,7 +34,7 @@ ${fotoMempelai(b)}<h2>${b.lengkap}</h2><p>${b.orangTua}</p>
 <p><strong>${k.tanggal}</strong></p>
 <p>${k.acara.map((a, i) => html`${i > 0 && html`<br>`}${a.nama}: ${rentangJam(a)}`)}</p>
 <p>${k.tempat}${k.alamat && html`<br>${k.alamat}`}</p>
-${k.peta && html`<a class="tombol" href="${k.peta}" target="_blank" rel="noopener">Lihat Peta</a>`}
+${petaAcara(k, 'tombol')}
 </div>`)}`,
 
     galeri: ({ galeri }) => html`<h2>Galeri</h2>

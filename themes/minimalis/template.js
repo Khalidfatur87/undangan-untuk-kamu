@@ -1,6 +1,6 @@
 import { html } from '../../shared/html.js';
 import { acaraPertama, bagianTanggal, kelompokAcara, rentangJam } from '../../shared/format.js';
-import { fotoMempelai, formRsvp, hitungMundur } from '../../shared/komponen.js';
+import { fotoMempelai, formRsvp, hitungMundur, petaAcara } from '../../shared/komponen.js';
 
 export default {
   nama: 'Minimalis modern',
@@ -31,7 +31,7 @@ ${mempelai.map((m) => html`<div class="orang">${fotoMempelai(m)}<h2>${m.lengkap}
 <p class="hari">${k.tanggal}</p>
 <dl>${k.acara.map((a) => html`<div><dt>${a.nama}</dt><dd>${rentangJam(a)}</dd></div>`)}</dl>
 <p>${k.tempat}${k.alamat && html`<br>${k.alamat}`}</p>
-${k.peta && html`<a href="${k.peta}" target="_blank" rel="noopener">Lihat peta</a>`}
+${petaAcara(k)}
 </div>`)}`,
 
     galeri: ({ galeri }) => html`<h2>Galeri</h2>

@@ -31,10 +31,10 @@ export function kelompokAcara(acara) {
   for (const a of acara) {
     const tanggal = tanggalPanjang(a.mulai, a.zona);
     const akhir = kelompok.at(-1);
-    if (akhir && akhir.tanggal === tanggal && akhir.tempat === a.tempat && akhir.alamat === a.alamat && akhir.peta === a.peta) {
+    if (akhir && akhir.tanggal === tanggal && akhir.tempat === a.tempat && akhir.alamat === a.alamat && akhir.peta === a.peta && akhir.titikPeta === a.titikPeta) {
       akhir.acara.push(a);
     } else {
-      kelompok.push({ tanggal, tempat: a.tempat, alamat: a.alamat, peta: a.peta, acara: [a] });
+      kelompok.push({ tanggal, tempat: a.tempat, alamat: a.alamat, peta: a.peta, titikPeta: a.titikPeta, acara: [a] });
     }
   }
   return kelompok;

@@ -61,6 +61,18 @@ test('semua pasangan font bisa dipakai di semua tema', () => {
   }
 });
 
+test('peta memakai titik yang diisi dan aman dari sisipan', () => {
+  const data = contoh();
+  data.acara = [{ ...data.acara[0], peta: undefined, titikPeta: '-6.2,106.8&output=x"><script>' }];
+  for (const tema of idTema) {
+    const hasil = renderUndangan({ ...data, tema });
+    assert.ok(hasil.includes('maps?q=-6.2%2C106.8%26output%3Dx%22%3E%3Cscript%3E&amp;z=16'));
+    assert.ok(hasil.includes('maps/dir/?api=1&amp;destination=-6.2%2C106.8'));
+  }
+  delete data.acara[0].titikPeta;
+  assert.ok(!renderUndangan(data).includes('<iframe'));
+});
+
 test('ukuran judul bawaan tidak berubah', () => {
   assert.equal(skalaFont('Marcellus', 'Marcellus'), 1);
   assert.ok(skalaFont('Italianno', 'Marcellus') > 1);
@@ -90,6 +102,7 @@ test('data yang salah ditolak dengan pesan jelas', () => {
     [(d) => { d.mempelai.pop(); }, /^mempelai/],
     [(d) => { d.acara[0].mulai = '2027-06-12 08:00'; }, /^acara\[0\]\.mulai/],
     [(d) => { d.acara[0].peta = 'javascript:alert(1)'; }, /^acara\[0\]\.peta/],
+    [(d) => { d.acara[0].titikPeta = ' '; }, /^acara\[0\]\.titikPeta/],
     [(d) => { d.galeri = [{ src: '//jahat.example/a.jpg', alt: 'x' }]; }, /^galeri\[0\]\.src/],
     [(d) => { d.tampilan = { warna: { utama: 'red;}' } }; }, /^tampilan\.warna/],
     [(d) => { d.tampilan = { font: { judul: 'toString' } }; }, /^tampilan\.font/],

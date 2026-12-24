@@ -34,3 +34,4 @@ input,select{display:block;width:100%;padding:.6em;border:1px solid var(--aksen)
 
 .kelopak-jatuh{position:fixed;top:-20px;width:12px;height:16px;border-radius:80% 0 80% 0;background:color-mix(in srgb,var(--utama) 55%,#fff);opacity:.7;pointer-events:none;z-index:6;animation:jatuh linear infinite}
 @keyframes jatuh{to{transform:translate(60px,110vh) rotate(540deg)}}
+.peta-tombol{justify-content:center}

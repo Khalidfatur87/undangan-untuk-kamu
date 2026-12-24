@@ -1,7 +1,7 @@
 // Foto mempelai memenuhi layar, isi undangan bergulir di atasnya.
 import { html } from '../../shared/html.js';
 import { acaraPertama, kelompokAcara, rentangJam, tanggalPanjang } from '../../shared/format.js';
-import { fotoMempelai, formRsvp, hitungMundur } from '../../shared/komponen.js';
+import { fotoMempelai, formRsvp, hitungMundur, petaAcara } from '../../shared/komponen.js';
 
 const isi = (konten) => html`<div class="isi"><div class="kolom">${konten}</div></div>`;
 
@@ -42,7 +42,7 @@ ${mempelai.map((m) => html`<div class="orang">${fotoMempelai(m)}<div><h2>${m.len
 <p><strong>${k.tanggal}</strong></p>
 <p>${k.acara.map((a, i) => html`${i > 0 && html`<br>`}${a.nama}: ${rentangJam(a)}`)}</p>
 <p>${k.tempat}${k.alamat && html`<br>${k.alamat}`}</p>
-${k.peta && html`<a class="tombol" href="${k.peta}" target="_blank" rel="noopener">Lihat peta</a>`}
+${petaAcara(k, 'tombol')}
 </div>`)}`),
 
     galeri: ({ galeri }) => isi(html`<h2>Galeri</h2>${galeri?.length

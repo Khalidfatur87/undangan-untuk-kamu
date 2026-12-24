@@ -35,6 +35,8 @@ Salin salah satu berkas di `data/`, lalu ganti isinya. `slug` harus sama dengan 
 - `ukuranJudul`: `kecil`, `normal`, atau `besar`.
 - `urutan`: `mempelai`, `hitungMundur`, `acara`, `galeri`, `rsvp`. Bagian yang tidak ditulis akan disembunyikan.
 
+Peta: isi `titikPeta` pada tiap acara dengan koordinat (`-6.2,106.8`) atau nama tempat. Peta dan tombol petunjuk arah muncul otomatis. `peta` opsional, berisi link https untuk tombol "Buka peta".
+
 Foto opsional: `fotoSampul`, `foto` pada tiap mempelai, dan `galeri` (`src` dan `alt`). Isinya alamat foto, bukan berkas fotonya. `fotoSampul` berupa link https juga menjadi gambar pratinjau WhatsApp.
 
 Tema `potret` memakai `fotoSampul` sebagai latar layar penuh, lalu berganti ke foto `galeri` di tiap bagian. Pilih foto tegak dengan wajah di tengah atas.

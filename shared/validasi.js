@@ -37,6 +37,7 @@ export function periksaUndangan(data, idTema) {
         cek(waktu(a.selesai) && Date.parse(a.selesai) > Date.parse(a.mulai), `${di}.selesai: harus setelah waktu mulai`);
       }
       if (a?.peta !== undefined) cek(/^https:\/\//.test(a.peta), `${di}.peta: harus link https`);
+      if (a?.titikPeta !== undefined) cek(teks(a.titikPeta) && a.titikPeta.length <= 200, `${di}.titikPeta: isi koordinat atau nama tempat`);
     });
   } else salah.push('acara: minimal satu acara');
 
