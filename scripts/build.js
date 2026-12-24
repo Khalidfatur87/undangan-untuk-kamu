@@ -40,6 +40,7 @@ export async function build(tujuan = new URL('dist/', AKAR)) {
   const salin = (dari, ke = dari) => cp(new URL(dari, AKAR), new URL(ke, tujuan), { recursive: true });
 
   await tulis('index.html', katalog());
+  await tulis('_headers', '/*\n  X-Robots-Tag: noindex\n  X-Content-Type-Options: nosniff\n');
   for (const tema of Object.keys(TEMA)) {
     const data = JSON.parse(await readFile(new URL(`data/${DATA[tema] ?? 'raka-sekar'}.json`, AKAR), 'utf8'));
     await tulis(`demo/${tema}/index.html`, renderUndangan({ ...data, tema }, { tamu: TAMU }));
