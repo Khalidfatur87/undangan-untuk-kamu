@@ -9,31 +9,37 @@ Satu Cloudflare Worker (rencana) melayani semua klien. Untuk setiap link `/<slug
 - Database dan login: Supabase paket Free. Perlu kunjungan rutin dan backup sendiri, karena proyek bisa dijeda dan tidak ada backup otomatis.
 - Foto: Cloudflare R2. Database hanya menyimpan alamat dan keterangan foto.
 
-## Peran (rencana)
+## Peran
 
 | Tindakan | Super admin | Klien |
 |---|---|---|
 | Membuat undangan, mengatur masa aktif dan kuota | Semua undangan | Tidak |
-| Memilih tema | Semua undangan | Tidak |
+| Memilih tema, warna, dan font | Semua undangan | Undangannya sendiri, jika diizinkan |
 | Menambah, mengubah, menghapus tamu | Semua undangan | Undangannya sendiri, jika diizinkan |
 | Mengunggah foto | Semua undangan | Undangannya sendiri, jika diizinkan |
 | Melihat dan mengunduh RSVP | Semua undangan | Undangannya sendiri |
 | Mengundang atau mencabut akses klien | Ya | Tidak |
 
-- Izin tamu dan foto diatur per undangan, jadi super admin bisa mengerjakan semuanya, menyerahkannya ke klien, atau berbagi.
+- Izin tamu, foto, dan tema diatur per undangan, jadi super admin bisa mengerjakan semuanya, menyerahkannya ke klien, atau berbagi.
 - Satu undangan bisa punya beberapa akun klien, misalnya kedua mempelai.
 - Klien masuk lewat link di email, tanpa kata sandi. Pendaftaran umum ditutup.
 - Aturan ditegakkan oleh Row Level Security di database, bukan hanya dengan menyembunyikan tombol.
 - Setelah masa aktif habis, klien hanya bisa membaca dan mengunduh sampai data dihapus.
 
-## Model data (rencana)
+## Model data
 
-- `profiles`: id akun, peran (`super_admin` atau `klien`)
-- `invitations`: id, slug, tema, isi, tampilan, aktif_mulai, aktif_sampai, hapus_pada, kuota_tamu, klien_kelola_tamu, klien_kelola_foto
-- `invitation_members`: invitation_id, id akun
-- `guests`: id, invitation_id, nama, kode unik, batas_orang, dibuat_oleh
-- `rsvps`: guest_id unik, hadir, jumlah_orang, ucapan, waktu
-- `photos`: id, invitation_id, kunci R2, jenis (sampul, mempelai, galeri), alt, urutan
+Skema lengkapnya ada di `supabase/migrations/`, dan uji perannya di `supabase/tests/keamanan.sql`. Halaman login dan dashboard belum dibuat.
+
+- `profiles`: akun dan perannya. Akun baru selalu `klien`; super admin ditunjuk langsung di database.
+- `invitations`: slug, tema, isi, tampilan, masa aktif, lama simpan data, kuota tamu, dan izin klien
+- `invitation_members`: akun klien yang boleh mengakses undangan
+- `guests`: nama, kode unik, dan batas orang
+- `rsvps`: satu jawaban per tamu, ucapan, dan pilihan menyembunyikan ucapan
+- `photos`: kunci R2 dan keterangan foto
+
+Tamu tidak membaca tabel. Worker memanggil `buka_undangan` dan `kirim_rsvp` dengan kunci publik, sehingga *service role key* tidak diperlukan. Keduanya sengaja bisa dipanggil tanpa login: isi undangan hanya keluar selama masa aktif, dan RSVP membutuhkan kode tamu, dengan batas 10 kali kirim.
+
+Setiap pukul 02.17 WIB, undangan yang masa simpannya habis (bawaan 30 hari setelah masa aktif) dihapus bersama tamu, RSVP, dan fotonya. Kunci foto masuk antrean `private.foto_dihapus` agar berkasnya di R2 ikut dihapus Worker (rencana). Unduh cadangan sebelum itu.
 
 ## Foto (rencana)
 

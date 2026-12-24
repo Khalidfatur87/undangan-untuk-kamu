@@ -22,6 +22,7 @@ Butuh Node.js 20 atau lebih baru, tanpa instalasi paket.
 - `shared/browser/`: CSS dan JavaScript yang berjalan di HP tamu.
 - `shared/tamu.js`: membaca daftar nama, membuat kode tamu, link, dan pesan WhatsApp. Belum punya halaman sendiri.
 - `docs/arsitektur.md`: peran, model data, dan penyimpanan foto.
+- `supabase/`: skema database dan uji keamanannya.
 - `docs/konsep-tema/index.html`: papan konsep tema berikutnya, bisa dibuka langsung di browser.
 - `scripts/dev.js`: server pratinjau lokal dengan tamu contoh.
 
