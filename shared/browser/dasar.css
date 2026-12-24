@@ -1,0 +1,15 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--latar);color:var(--teks);font-family:var(--font-isi);overflow-wrap:break-word}
+html.terkunci{overflow:hidden}
+main:focus{outline:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+#sampul{position:fixed;inset:0;z-index:5;overflow:auto}
+#musik{position:fixed;right:16px;bottom:16px;z-index:4}
+.js section:not(.tampil){opacity:0}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js section:not(.tampil){opacity:1}
+}

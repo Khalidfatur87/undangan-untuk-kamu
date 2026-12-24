@@ -1,0 +1,32 @@
+{
+  "slug": "dimas-laras",
+  "contoh": true,
+  "tema": "minimalis",
+  "musik": false,
+  "tampilan": {
+    "warna": { "latar": "#f4f8f4", "teks": "#2f4338", "utama": "#557664", "aksen": "#ecd9ac" },
+    "font": { "judul": "Figtree", "isi": "Figtree" },
+    "urutan": ["mempelai", "acara", "hitungMundur", "rsvp"]
+  },
+  "pembuka": "Kami akan menikah, dan kehadiran Anda akan melengkapi hari itu.",
+  "mempelai": [
+    { "panggilan": "Laras", "lengkap": "Larasati Kirana", "orangTua": "Putri Bapak Wira & Ibu Dewi" },
+    { "panggilan": "Dimas", "lengkap": "Dimas Adinata", "orangTua": "Putra Bapak Yusuf & Ibu Nur" }
+  ],
+  "acara": [
+    {
+      "nama": "Akad",
+      "mulai": "2027-09-03T09:00:00+08:00",
+      "zona": "WITA",
+      "tempat": "Rumah mempelai (lokasi fiktif), Denpasar"
+    },
+    {
+      "nama": "Resepsi",
+      "mulai": "2027-09-04T18:00:00+08:00",
+      "selesai": "2027-09-04T21:00:00+08:00",
+      "zona": "WITA",
+      "tempat": "Taman Samudra (lokasi fiktif), Denpasar",
+      "peta": "https://www.google.com/maps/search/?api=1&query=Denpasar"
+    }
+  ]
+}

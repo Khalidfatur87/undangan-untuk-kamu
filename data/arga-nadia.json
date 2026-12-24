@@ -1,0 +1,26 @@
+{
+  "slug": "arga-nadia",
+  "contoh": true,
+  "tema": "potret",
+  "musik": true,
+  "fotoSampul": "/contoh/senja.svg",
+  "pembuka": "Dengan bahagia, kami mengundang Anda untuk merayakan pernikahan kami.",
+  "mempelai": [
+    { "panggilan": "Arga", "lengkap": "Arga Mahendra", "orangTua": "Putra Bapak Bram & Ibu Lestari" },
+    { "panggilan": "Nadia", "lengkap": "Nadia Paramita", "orangTua": "Putri Bapak Irwan & Ibu Sinta" }
+  ],
+  "acara": [
+    {
+      "nama": "Resepsi",
+      "mulai": "2027-10-09T16:00:00+07:00",
+      "selesai": "2027-10-09T20:00:00+07:00",
+      "zona": "WIB",
+      "tempat": "Pantai Senja (lokasi fiktif), Yogyakarta",
+      "peta": "https://www.google.com/maps/search/?api=1&query=Yogyakarta"
+    }
+  ],
+  "galeri": [
+    { "src": "/contoh/senja.svg", "alt": "Ilustrasi pasangan pengantin di pantai saat senja" },
+    { "src": "/contoh/kebun.svg", "alt": "Ilustrasi pasangan pengantin di bawah lengkung bunga" }
+  ]
+}

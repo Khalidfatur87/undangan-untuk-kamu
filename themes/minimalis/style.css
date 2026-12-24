@@ -1,0 +1,54 @@
+/* Rata kiri, tipografi besar, tanpa ornamen. Sampul terbelah dua saat dibuka. */
+body{font-size:1.0625rem;line-height:1.55}
+h1,h2{font-family:var(--font-judul);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(3.25rem,17vw,7rem)}
+h2{font-size:clamp(2rem,9vw,3rem);margin-bottom:24px}
+p{margin:0 0 16px}
+button{font-weight:600;background:var(--utama);color:#fff;border:0;border-radius:4px;padding:.85em 1.4em}
+a{color:var(--utama);font-weight:600;text-underline-offset:.25em}
+
+#sampul{display:flex;flex-direction:column;transition:visibility .9s}
+.panel{flex:1 0 auto;min-height:50%;padding:28px max(24px,calc(50vw - 280px));transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.panel-atas{background:var(--utama);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.panel-atas{position:relative}
+.panel-atas>*{position:relative}
+.panel-atas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Lapisan gelap menjaga nama tetap terbaca di atas foto apa pun. */
+.berfoto .panel-atas::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0009,#0003 40%,#000b)}
+.berfoto .panel-atas>:not(img){z-index:2}
+.foto{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:18px}
+.panel-bawah{background:var(--latar)}
+.tanggal-besar{font-size:clamp(1.75rem,9vw,3rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-bottom:28px}
+#sampul.terbuka{visibility:hidden;overflow:hidden}
+#sampul.terbuka .panel-atas{transform:translateY(-100%)}
+#sampul.terbuka .panel-bawah{transform:translateY(100%)}
+
+main{max-width:608px;margin:auto;padding:40px 24px 110px}
+section{padding:0 0 72px}
+section.tampil{animation:masuk .7s ease-out both}
+@keyframes masuk{from{opacity:0;transform:translateX(-24px)}}
+.pembuka{font-size:1.25rem;margin-bottom:40px}
+.orang{border-left:4px solid var(--utama);padding-left:20px}
+.orang+.orang{margin-top:36px}
+.orang h2{margin-bottom:10px}
+.orang p{margin:0}
+
+.hitung{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px;font-variant-numeric:tabular-nums}
+.hitung b{display:block;font-size:clamp(1.9rem,10vw,3.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--utama)}
+
+.acara+.acara{margin-top:40px}
+.hari{font-size:1.25rem;font-weight:600}
+dl{margin:0 0 20px}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--teks) 20%,transparent)}
+dt{font-weight:600}
+dd{margin:0;text-align:right}
+
+.galeri{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:16px}
+.galeri>*{width:100%;height:100%;min-height:120px;object-fit:cover;background:color-mix(in srgb,var(--utama) 22%,var(--latar))}
+.galeri>:first-child{grid-row:span 2;aspect-ratio:3/4}
+.galeri div:nth-child(2){background:var(--aksen)}
+
+label{display:block;font-weight:600;margin-bottom:16px}
+input,select{display:block;width:100%;margin-top:6px;padding:.8em;font-weight:400;border:1px solid color-mix(in srgb,var(--teks) 55%,transparent);border-radius:4px;background:var(--kartu);color:var(--teks)}
+[data-rsvp-pesan]{margin-top:16px}
+#musik{background:var(--teks);color:var(--latar);font-size:.9rem}

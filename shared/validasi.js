@@ -1,0 +1,70 @@
+import { FONT } from './font.js';
+import { ZONA } from './format.js';
+
+export const BAGIAN = ['mempelai', 'hitungMundur', 'acara', 'galeri', 'rsvp'];
+export const WARNA = ['latar', 'teks', 'utama', 'aksen', 'kartu'];
+
+const ISO = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?(Z|[+-]\d\d:\d\d)$/;
+const FOTO = /^(https:\/\/|\/(?!\/))/;
+const teks = (v) => typeof v === 'string' && v.trim() !== '';
+const objek = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const waktu = (v) => teks(v) && ISO.test(v) && !Number.isNaN(Date.parse(v));
+
+// Mengembalikan daftar kesalahan. Daftar kosong berarti data siap ditampilkan.
+export function periksaUndangan(data, idTema) {
+  if (!objek(data)) return ['data harus berupa objek'];
+  const salah = [];
+  const cek = (benar, pesan) => { if (!benar) salah.push(pesan); };
+
+  cek(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(data.slug ?? ''), 'slug: hanya huruf kecil, angka, dan tanda hubung');
+  cek(idTema.includes(data.tema), `tema: harus salah satu dari ${idTema.join(', ')}`);
+  cek(teks(data.pembuka), 'pembuka: wajib diisi');
+
+  if (Array.isArray(data.mempelai) && data.mempelai.length === 2) {
+    data.mempelai.forEach((m, i) => {
+      for (const k of ['panggilan', 'lengkap', 'orangTua']) cek(teks(m?.[k]), `mempelai[${i}].${k}: wajib diisi`);
+    });
+  } else salah.push('mempelai: harus berisi tepat dua orang');
+
+  if (Array.isArray(data.acara) && data.acara.length) {
+    data.acara.forEach((a, i) => {
+      const di = `acara[${i}]`;
+      cek(teks(a?.nama), `${di}.nama: wajib diisi`);
+      cek(teks(a?.tempat), `${di}.tempat: wajib diisi`);
+      cek(Object.hasOwn(ZONA, a?.zona ?? ''), `${di}.zona: harus WIB, WITA, atau WIT`);
+      cek(waktu(a?.mulai), `${di}.mulai: pakai format 2027-06-12T08:00:00+07:00`);
+      if (a?.selesai !== undefined) {
+        cek(waktu(a.selesai) && Date.parse(a.selesai) > Date.parse(a.mulai), `${di}.selesai: harus setelah waktu mulai`);
+      }
+      if (a?.peta !== undefined) cek(/^https:\/\//.test(a.peta), `${di}.peta: harus link https`);
+    });
+  } else salah.push('acara: minimal satu acara');
+
+  data.mempelai?.forEach?.((m, i) => {
+    if (m?.foto !== undefined) cek(FOTO.test(m.foto), `mempelai[${i}].foto: harus link https atau diawali satu garis miring`);
+  });
+  if (data.fotoSampul !== undefined) cek(FOTO.test(data.fotoSampul), 'fotoSampul: harus link https atau diawali satu garis miring');
+
+  const galeri = data.galeri ?? [];
+  if (Array.isArray(galeri)) {
+    galeri.forEach((f, i) => {
+      cek(FOTO.test(f?.src ?? ''), `galeri[${i}].src: harus link https atau diawali satu garis miring`);
+      cek(teks(f?.alt), `galeri[${i}].alt: isi keterangan foto`);
+    });
+  } else salah.push('galeri: harus berupa daftar');
+
+  const { warna = {}, font = {}, urutan = BAGIAN } = data.tampilan ?? {};
+  for (const [k, v] of Object.entries(warna)) {
+    cek(WARNA.includes(k), `tampilan.warna.${k}: tidak dikenal`);
+    cek(/^#[0-9a-f]{6}$/i.test(v), `tampilan.warna.${k}: pakai format #a4495f`);
+  }
+  for (const [k, v] of Object.entries(font)) {
+    cek(['judul', 'isi'].includes(k), `tampilan.font.${k}: tidak dikenal`);
+    cek(Object.hasOwn(FONT, v), `tampilan.font.${k}: pilih ${Object.keys(FONT).join(', ')}`);
+  }
+  cek(
+    Array.isArray(urutan) && urutan.every((b) => BAGIAN.includes(b)) && new Set(urutan).size === urutan.length,
+    `tampilan.urutan: pilih dari ${BAGIAN.join(', ')} tanpa pengulangan`,
+  );
+  return salah;
+}

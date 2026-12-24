@@ -1,0 +1,29 @@
+{
+  "slug": "raka-sekar",
+  "contoh": true,
+  "tema": "floral",
+  "musik": true,
+  "pembuka": "Dengan memohon rahmat Tuhan Yang Maha Esa, kami mengundang Anda pada pernikahan",
+  "mempelai": [
+    { "panggilan": "Raka", "lengkap": "Raka Pratama", "orangTua": "Putra Bapak Hadi & Ibu Ratna" },
+    { "panggilan": "Sekar", "lengkap": "Sekar Ayuningtyas", "orangTua": "Putri Bapak Surya & Ibu Wulan" }
+  ],
+  "acara": [
+    {
+      "nama": "Akad",
+      "mulai": "2027-06-12T08:00:00+07:00",
+      "zona": "WIB",
+      "tempat": "Gedung Melati (lokasi fiktif), Jakarta",
+      "peta": "https://www.google.com/maps/search/?api=1&query=Jakarta"
+    },
+    {
+      "nama": "Resepsi",
+      "mulai": "2027-06-12T11:00:00+07:00",
+      "selesai": "2027-06-12T14:00:00+07:00",
+      "zona": "WIB",
+      "tempat": "Gedung Melati (lokasi fiktif), Jakarta",
+      "peta": "https://www.google.com/maps/search/?api=1&query=Jakarta"
+    }
+  ],
+  "galeri": []
+}
