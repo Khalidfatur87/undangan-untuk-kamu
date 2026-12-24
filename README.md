@@ -2,7 +2,9 @@
 
 Undangan pernikahan digital: satu aplikasi, banyak tema, nama tamu otomatis, dan masa kedaluwarsa.
 
-**Status: tahap 1.** Tema dan data sudah terpisah. RSVP, link tamu sungguhan, masa kedaluwarsa, panel admin, dan deploy belum ada.
+**Status: tahap 1.** Tema dan data sudah terpisah. RSVP, link tamu sungguhan, masa kedaluwarsa, dan panel admin belum ada.
+
+**Deploy:** `npm run build` membuat demo statis di `dist/`. Vercel menjalankan tes dan build setiap ada perubahan di `main`.
 
 ## Menjalankan
 

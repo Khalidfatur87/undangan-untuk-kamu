@@ -5,6 +5,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "dev": "node scripts/dev.js",
+    "build": "node scripts/build.js",
     "test": "node --test \"tests/*.test.js\""
   }
 }
