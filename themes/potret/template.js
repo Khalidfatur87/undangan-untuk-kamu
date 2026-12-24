@@ -49,6 +49,6 @@ ${petaAcara(k, 'tombol')}
       ? html`<div class="galeri" tabindex="0" role="group" aria-label="Foto, geser ke samping">${galeri.map((f) => html`<img src="${f.src}" alt="${f.alt}" loading="lazy">`)}</div>`
       : html`<p>Tempat foto mempelai</p>`}`),
 
-    rsvp: (data, tamu) => isi(html`<h2>Konfirmasi hadir</h2>${formRsvp(tamu)}`),
+    rsvp: (data, tamu) => isi(html`<h2>Konfirmasi hadir</h2>${formRsvp(tamu, data.rsvp)}`),
   },
 };

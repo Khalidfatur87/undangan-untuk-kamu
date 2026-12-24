@@ -23,11 +23,23 @@ export function petaAcara({ tempat, peta, titikPeta }, kelas = '') {
 ${titik && html`<a class="${kelas}" href="https://www.google.com/maps/dir/?api=1&amp;destination=${titik}" target="_blank" rel="noopener">Petunjuk arah</a>`}</p>`;
 }
 
-export function formRsvp(tamu) {
-  return html`<form data-rsvp>
-<label>Nama<input name="nama" value="${tamu}" autocomplete="name" maxlength="100" required></label>
-<label>Kehadiran<select name="hadir"><option value="ya">Insyaallah hadir</option><option value="tidak">Maaf, belum bisa hadir</option></select></label>
-<button>Kirim</button>
+const BATAS_UCAPAN = 500;
+const pilihan = (nilai, label, terpilih) => html`<option value="${nilai}"${terpilih && html` selected`}>${label}</option>`;
+
+// `rsvp` diisi Worker dari database. Tanpa itu, formulir hanya contoh dan tidak menyimpan apa pun.
+export function formRsvp(tamu, rsvp) {
+  if (rsvp?.tanpaKode) return html`<p>Untuk mengonfirmasi kehadiran, buka undangan lewat link pribadi yang Anda terima.</p>`;
+  const { batas = 2, jawaban, ucapan = [] } = rsvp ?? {};
+  const orang = Array.from({ length: batas }, (_, i) => i + 1);
+  return html`<form data-rsvp="${rsvp ? 'simpan' : 'contoh'}">
+${rsvp ? html`<p>Atas nama <strong>${tamu}</strong></p>`
+    : html`<label>Nama<input name="nama" value="${tamu}" autocomplete="name" maxlength="100" required></label>`}
+<label>Kehadiran<select name="hadir">${pilihan('ya', 'Insyaallah hadir')}${pilihan('tidak', 'Maaf, belum bisa hadir', jawaban?.hadir === false)}</select></label>
+${batas > 1 ? html`<label data-rsvp-orang>Jumlah orang<select name="orang">${orang.map((n) => pilihan(n, `${n} orang`, n === jawaban?.jumlah_orang))}</select></label>`
+    : html`<input type="hidden" name="orang" value="1">`}
+<label>Ucapan dan doa<textarea name="ucapan" rows="4" maxlength="${BATAS_UCAPAN}">${jawaban?.ucapan}</textarea></label>
+<button>${jawaban ? 'Perbarui jawaban' : 'Kirim'}</button>
 </form>
-<p data-rsvp-pesan role="status"></p>`;
+<p data-rsvp-pesan role="status">${jawaban && 'Jawaban Anda sudah tersimpan. Anda masih bisa mengubahnya.'}</p>
+${ucapan.length > 0 && html`<div class="ucapan" tabindex="0" role="group" aria-label="Ucapan tamu">${ucapan.map((u) => html`<blockquote><p>${u.ucapan}</p><footer>${u.nama}</footer></blockquote>`)}</div>`}`;
 }

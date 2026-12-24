@@ -40,6 +40,6 @@ ${petaAcara(k)}
     : [1, 2, 3].map(() => html`<div aria-hidden="true"></div>`)}</div>
 ${!galeri?.length && html`<p>Tempat foto mempelai</p>`}`,
 
-    rsvp: (data, tamu) => html`<h2>Konfirmasi hadir</h2>${formRsvp(tamu)}`,
+    rsvp: (data, tamu) => html`<h2>Konfirmasi hadir</h2>${formRsvp(tamu, data.rsvp)}`,
   },
 };

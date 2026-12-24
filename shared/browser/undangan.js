@@ -80,9 +80,45 @@ if (hitung) {
   detak();
 }
 
-// Penyimpanan RSVP dikerjakan di tahap 2. Sampai saat itu, jangan memberi kesan sudah tersimpan.
-cari('[data-rsvp]')?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const nama = new FormData(e.target).get('nama').trim();
-  cari('[data-rsvp-pesan]').textContent = `Terima kasih, ${nama}. Ini masih contoh, jadi jawaban belum disimpan.`;
-});
+const PESAN_RSVP = {
+  tidak_valid: 'Jawaban belum lengkap. Periksa lagi isiannya.',
+  tidak_ada: 'Link ini sudah tidak berlaku. Silakan hubungi pengundang.',
+  terlalu_sering: 'Jawaban sudah terlalu sering diubah. Silakan hubungi pengundang.',
+};
+
+const rsvp = cari('form[data-rsvp]');
+if (rsvp) {
+  const { hadir, orang, ucapan } = rsvp.elements;
+  const kolomOrang = cari('[data-rsvp-orang]');
+  const pesan = cari('[data-rsvp-pesan]');
+  const tombol = rsvp.querySelector('button');
+  const sesuaikan = () => { if (kolomOrang) kolomOrang.hidden = hadir.value !== 'ya'; };
+  hadir.addEventListener('change', sesuaikan);
+  sesuaikan();
+
+  rsvp.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (rsvp.dataset.rsvp !== 'simpan') {
+      pesan.textContent = `Terima kasih, ${rsvp.elements.nama.value.trim()}. Ini masih contoh, jadi jawaban tidak disimpan.`;
+      return;
+    }
+    tombol.disabled = true;
+    pesan.textContent = 'Mengirim jawaban…';
+    const akanHadir = hadir.value === 'ya';
+    try {
+      const r = await fetch(`${location.pathname.replace(/\/$/, '')}/rsvp`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ hadir: akanHadir, orang: akanHadir ? Number(orang.value) : null, ucapan: ucapan.value }),
+      });
+      const { hasil } = await r.json();
+      if (hasil === 'tersimpan') {
+        pesan.textContent = akanHadir ? 'Terima kasih, jawaban tersimpan. Sampai bertemu di hari bahagia kami.' : 'Terima kasih, jawaban tersimpan. Mohon doanya untuk kami.';
+        tombol.textContent = 'Perbarui jawaban';
+      } else pesan.textContent = PESAN_RSVP[hasil] ?? 'Jawaban belum tersimpan. Silakan coba lagi sebentar lagi.';
+    } catch {
+      pesan.textContent = 'Jawaban belum tersimpan. Periksa koneksi internet, lalu coba lagi.';
+    }
+    tombol.disabled = false;
+  });
+}

@@ -2,7 +2,7 @@
 
 Undangan pernikahan digital: satu aplikasi, banyak tema, nama tamu otomatis, dan masa kedaluwarsa.
 
-**Status: tahap 1.** Tema dan data sudah terpisah. RSVP, link tamu sungguhan, masa kedaluwarsa, dan panel admin belum ada.
+**Status: tahap 2.** Link tamu, masa aktif, RSVP, dan ucapan sudah memakai database. Login dan dashboard belum ada.
 
 **Deploy:** `npm run build` membuat demo statis di `dist/`. `npx wrangler deploy` menjalankan tes, build, lalu mengunggahnya ke Cloudflare sesuai `wrangler.jsonc`.
 
@@ -22,6 +22,7 @@ Butuh Node.js 20 atau lebih baru, tanpa instalasi paket.
 - `shared/browser/`: CSS dan JavaScript yang berjalan di HP tamu.
 - `shared/tamu.js`: membaca daftar nama, membuat kode tamu, link, dan pesan WhatsApp. Belum punya halaman sendiri.
 - `docs/arsitektur.md`: peran, model data, dan penyimpanan foto.
+- `src/worker.js`: melayani link tamu `/<slug>/<kode>` dan menyimpan RSVP.
 - `supabase/`: skema database dan uji keamanannya.
 - `docs/konsep-tema/index.html`: papan konsep tema berikutnya, bisa dibuka langsung di browser.
 - `scripts/dev.js`: server pratinjau lokal dengan tamu contoh.

@@ -4,7 +4,7 @@ Status: disusun 24 Desember 2026. Bagian bertanda (rencana) belum dibuat.
 
 ## Gambaran
 
-Satu Cloudflare Worker (rencana) melayani semua klien. Untuk setiap link `/<slug>/<kode>`, Worker memeriksa masa aktif, mencari nama tamu, lalu memanggil `renderUndangan()` yang sudah ada di `shared/render.js`. Browser tamu tidak mengakses database secara langsung.
+Satu Cloudflare Worker (`src/worker.js`) melayani semua klien. Untuk setiap link `/<slug>/<kode>`, Worker memeriksa masa aktif, mencari nama tamu, lalu memanggil `renderUndangan()` yang sudah ada di `shared/render.js`. Browser tamu tidak mengakses database secara langsung.
 
 - Database dan login: Supabase paket Free. Perlu kunjungan rutin dan backup sendiri, karena proyek bisa dijeda dan tidak ada backup otomatis.
 - Foto: Cloudflare R2. Database hanya menyimpan alamat dan keterangan foto.

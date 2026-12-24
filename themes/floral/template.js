@@ -43,6 +43,6 @@ ${petaAcara(k, 'tombol')}
     : ['❀', '♡', '❀'].map((s) => html`<div aria-hidden="true">${s}</div>`)}</div>
 ${!galeri?.length && html`<p><small>Tempat foto mempelai</small></p>`}`,
 
-    rsvp: (data, tamu) => html`<h2>Konfirmasi Hadir</h2>${formRsvp(tamu)}`,
+    rsvp: (data, tamu) => html`<h2>Konfirmasi Hadir</h2>${formRsvp(tamu, data.rsvp)}`,
   },
 };

@@ -5,7 +5,7 @@ import { skalaFont, susunanFont, urlFont } from './font.js';
 import { acaraPertama, tanggalPanjang } from './format.js';
 import { TEMA } from '../themes/index.js';
 
-export function renderUndangan(data, { tamu } = {}) {
+export function renderUndangan(data, { tamu, rsvp } = {}) {
   const salah = periksaUndangan(data, Object.keys(TEMA));
   if (salah.length) throw new Error(`Data undangan tidak valid:\n- ${salah.join('\n- ')}`);
 
@@ -52,7 +52,7 @@ ${tema.skrip && html`<script type="module" src="/themes/${data.tema}/script.js">
 ${tema.latar?.(data)}
 <div id="sampul" class="${data.fotoSampul && 'berfoto'}" data-sampul>${tema.sampul(data, tamu || 'Tamu Undangan')}</div>
 <main tabindex="-1">
-${urutan.map((b) => html`<section class="bagian-${b}">${tema.bagian[b](data, tamu)}</section>
+${urutan.map((b) => html`<section class="bagian-${b}">${tema.bagian[b]({ ...data, rsvp }, tamu)}</section>
 `)}</main>
 ${data.musik && html`<button id="musik" type="button" data-musik hidden>♪ Putar musik</button>`}
 </body>
