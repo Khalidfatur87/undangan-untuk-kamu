@@ -1,5 +1,6 @@
 // Fungsi murni tanpa API khusus Node, supaya nanti bisa langsung dipakai Cloudflare Worker.
 import { html } from './html.js';
+import { BAGIAN_UMUM, tampilkan } from './bagian.js';
 import { BAGIAN, periksaUndangan } from './validasi.js';
 import { skalaFont, susunanFont, urlFont } from './font.js';
 import { acaraPertama, tanggalPanjang } from './format.js';
@@ -14,7 +15,13 @@ export function renderUndangan(data, { tamu, rsvp } = {}) {
   const font = { ...tema.font, ...data.tampilan?.font };
   if (!tema.font.hiasan) delete font.hiasan; // tidak semua tema punya huruf hiasan
   const urutan = (data.tampilan?.urutan ?? BAGIAN)
-    .filter((b) => b !== 'galeri' || data.galeri?.length || data.contoh);
+    .filter((b) => tampilkan(b, { ...data, rsvp }));
+  const isiBagian = (b) => {
+    const lengkap = { ...data, rsvp };
+    if (tema.bagian[b]) return tema.bagian[b](lengkap, tamu);
+    const umum = BAGIAN_UMUM[b](lengkap);
+    return tema.bungkus ? tema.bungkus(umum) : umum;
+  };
 
   const pasangan = data.mempelai.map((m) => m.panggilan).join(' & ');
   const utama = acaraPertama(data.acara);
@@ -52,7 +59,7 @@ ${tema.skrip && html`<script type="module" src="/themes/${data.tema}/script.js">
 ${tema.latar?.(data)}
 <div id="sampul" class="${data.fotoSampul && 'berfoto'}" data-sampul>${tema.sampul(data, tamu || 'Tamu Undangan')}</div>
 <main tabindex="-1">
-${urutan.map((b) => html`<section class="bagian-${b}">${tema.bagian[b]({ ...data, rsvp }, tamu)}</section>
+${urutan.map((b) => html`<section class="bagian-${b}">${isiBagian(b)}</section>
 `)}</main>
 ${data.musik && html`<button id="musik" type="button" data-musik hidden>♪ Putar musik</button>`}
 </body>

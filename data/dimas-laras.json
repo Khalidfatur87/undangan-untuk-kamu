@@ -6,7 +6,7 @@
   "tampilan": {
     "warna": { "latar": "#f4f8f4", "teks": "#2f4338", "utama": "#557664", "aksen": "#ecd9ac" },
     "font": { "judul": "Figtree", "isi": "Figtree" },
-    "urutan": ["mempelai", "acara", "hitungMundur", "rsvp"]
+    "urutan": ["mempelai", "acara", "hitungMundur", "rsvp", "amplop", "penutup"]
   },
   "pembuka": "Kami akan menikah, dan kehadiran Anda akan melengkapi hari itu.",
   "mempelai": [
@@ -28,5 +28,9 @@
       "tempat": "Taman Samudra (lokasi fiktif), Denpasar",
       "titikPeta": "Lapangan Puputan Margarana, Denpasar"
     }
-  ]
+  ],
+  "amplop": [
+    {"bank": "Bank Contoh", "nomor": "0000 0000 0000", "nama": "Data fiktif"}
+  ],
+  "penutup": "Terima kasih sudah menjadi bagian dari cerita kami."
 }

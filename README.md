@@ -34,9 +34,11 @@ Salin salah satu berkas di `data/`, lalu ganti isinya. `slug` harus sama dengan 
 - `warna`: `latar`, `teks`, `utama`, `aksen`, `kartu`. Tulisan tombol selalu putih, jadi `utama` sebaiknya gelap.
 - `font`: `judul`, `isi`, dan `hiasan` (jika temanya memakai huruf hiasan). Pilihan font dan pasangan siap pakainya ada di `shared/font.js`.
 - `ukuranJudul`: `kecil`, `normal`, atau `besar`.
-- `urutan`: `mempelai`, `hitungMundur`, `acara`, `galeri`, `rsvp`. Bagian yang tidak ditulis akan disembunyikan.
+- `urutan`: `kutipan`, `mempelai`, `hitungMundur`, `acara`, `cerita`, `galeri`, `rsvp`, `amplop`, `penutup`. Bagian yang tidak ditulis akan disembunyikan.
 
 Peta: isi `titikPeta` pada tiap acara dengan koordinat (`-6.2,106.8`) atau nama tempat. Peta dan tombol petunjuk arah muncul otomatis. `peta` opsional, berisi link https untuk tombol "Buka peta".
+
+Bagian opsional, hanya tampil jika diisi: `kutipan` (`teks`, `sumber`), `cerita` (`waktu`, `judul`, `isi`), `amplop` (`bank`, `nomor`, `nama`), dan `penutup`. Nomor rekening hanya terlihat lewat link tamu.
 
 Foto opsional: `fotoSampul`, `foto` pada tiap mempelai, dan `galeri` (`src` dan `alt`). Isinya alamat foto, bukan berkas fotonya. `fotoSampul` berupa link https juga menjadi gambar pratinjau WhatsApp.
 

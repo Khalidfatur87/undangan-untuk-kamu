@@ -10,6 +10,7 @@ export default {
   warna: { latar: '#43334a', teks: '#ffffff', utama: '#8d6f93', aksen: '#fde0bf', kartu: '#ffffff' },
   font: { judul: 'Marcellus', isi: 'Figtree' },
   skrip: true,
+  bungkus: isi,
 
   // Foto kedua dan seterusnya baru dimuat setelah undangan dibuka, supaya sampul cepat tampil.
   latar: ({ fotoSampul, galeri = [] }) => {

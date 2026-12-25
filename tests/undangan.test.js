@@ -73,6 +73,20 @@ test('peta memakai titik yang diisi dan aman dari sisipan', () => {
   assert.ok(!renderUndangan(data).includes('<iframe'));
 });
 
+test('bagian opsional hanya tampil jika diisi', () => {
+  const data = contoh();
+  for (const tema of idTema) {
+    const lengkap = renderUndangan({ ...data, tema });
+    for (const b of ['kutipan', 'cerita', 'amplop', 'penutup']) assert.ok(lengkap.includes(`bagian-${b}`), `${tema} ${b}`);
+    const kosong = renderUndangan({ ...data, tema, kutipan: undefined, cerita: [], amplop: [], penutup: undefined });
+    assert.ok(!/bagian-(kutipan|cerita|amplop|penutup)/.test(kosong));
+  }
+});
+
+test('nomor rekening tidak tampil tanpa link tamu', () => {
+  assert.ok(!renderUndangan(contoh(), { rsvp: { tanpaKode: true } }).includes('0000 0000'));
+});
+
 test('ukuran judul bawaan tidak berubah', () => {
   assert.equal(skalaFont('Marcellus', 'Marcellus'), 1);
   assert.ok(skalaFont('Italianno', 'Marcellus') > 1);
@@ -103,6 +117,9 @@ test('data yang salah ditolak dengan pesan jelas', () => {
     [(d) => { d.acara[0].mulai = '2027-06-12 08:00'; }, /^acara\[0\]\.mulai/],
     [(d) => { d.acara[0].peta = 'javascript:alert(1)'; }, /^acara\[0\]\.peta/],
     [(d) => { d.acara[0].titikPeta = ' '; }, /^acara\[0\]\.titikPeta/],
+    [(d) => { d.amplop[0].nomor = '12<b>'; }, /^amplop\[0\]\.nomor/],
+    [(d) => { d.cerita = 'x'; }, /^cerita/],
+    [(d) => { d.kutipan = { teks: 'x'.repeat(601) }; }, /^kutipan\.teks/],
     [(d) => { d.galeri = [{ src: '//jahat.example/a.jpg', alt: 'x' }]; }, /^galeri\[0\]\.src/],
     [(d) => { d.tampilan = { warna: { utama: 'red;}' } }; }, /^tampilan\.warna/],
     [(d) => { d.tampilan = { font: { judul: 'toString' } }; }, /^tampilan\.font/],

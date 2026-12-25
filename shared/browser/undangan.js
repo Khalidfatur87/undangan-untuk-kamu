@@ -80,6 +80,21 @@ if (hitung) {
   detak();
 }
 
+for (const t of document.querySelectorAll('[data-salin]')) {
+  const asal = t.textContent;
+  t.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(t.dataset.salin);
+      t.textContent = 'Nomor tersalin';
+    } catch {
+      // Sebagian browser di dalam aplikasi menolak menyalin; pilih nomornya supaya bisa disalin manual.
+      getSelection().selectAllChildren(t.parentElement.querySelector('.nomor'));
+      t.textContent = 'Tekan lama nomor untuk menyalin';
+    }
+    setTimeout(() => { t.textContent = asal; }, 2500);
+  });
+}
+
 const PESAN_RSVP = {
   tidak_valid: 'Jawaban belum lengkap. Periksa lagi isiannya.',
   tidak_ada: 'Link ini sudah tidak berlaku. Silakan hubungi pengundang.',

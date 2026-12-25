@@ -25,5 +25,15 @@
       "titikPeta": "Taman Suropati, Jakarta"
     }
   ],
-  "galeri": []
+  "galeri": [],
+  "kutipan": {"teks": "Dua nama, dua keluarga, dan satu doa yang sama: semoga langkah ini membawa ketenangan dan kasih sayang."},
+  "cerita": [
+    {"waktu": "2021", "judul": "Pertama bertemu", "isi": "Kami duduk bersebelahan di sebuah kelas memasak, dan sama-sama lupa membawa celemek."},
+    {"waktu": "2024", "judul": "Makin dekat", "isi": "Dari resep yang gagal, kami belajar saling menunggu dan saling membantu."},
+    {"waktu": "2026", "judul": "Lamaran", "isi": "Di depan kedua keluarga, kami sepakat berjalan bersama."}
+  ],
+  "amplop": [
+    {"bank": "Bank Contoh", "nomor": "0000 0000 0000", "nama": "Data fiktif"}
+  ],
+  "penutup": "Merupakan kebahagiaan bagi kami jika Anda berkenan hadir dan memberikan doa restu."
 }

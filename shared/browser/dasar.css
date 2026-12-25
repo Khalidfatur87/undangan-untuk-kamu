@@ -5,6 +5,17 @@ html.terkunci{overflow:hidden}
 main:focus{outline:none}
 button,input,select,textarea{font:inherit}
 textarea{resize:vertical}
+h3{font-size:1.15rem;margin:0}
+.kutipan{margin:0;font-size:1.1em}
+.kutipan blockquote{margin:0;white-space:pre-line;text-wrap:pretty}
+.kutipan figcaption{margin-top:12px;font-weight:600}
+.cerita{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.cerita p{margin:4px 0 0}
+.cerita-waktu{font-weight:600}
+.rekening{background:var(--kartu);color:var(--teks-kartu,var(--teks));border-radius:14px;padding:20px;margin-top:16px}
+.rekening p{margin:0 0 4px}
+.rekening .nomor{font-size:1.5em;font-weight:600;letter-spacing:.04em;font-variant-numeric:lining-nums tabular-nums}
+.rekening button{margin-top:10px}
 .ucapan{max-height:420px;overflow:auto;margin-top:28px;text-align:left}
 .ucapan blockquote{margin:0;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .ucapan p{margin:0;white-space:pre-line}

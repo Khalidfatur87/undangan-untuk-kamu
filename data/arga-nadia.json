@@ -22,5 +22,14 @@
   "galeri": [
     { "src": "/contoh/senja.svg", "alt": "Ilustrasi pasangan pengantin di pantai saat senja" },
     { "src": "/contoh/kebun.svg", "alt": "Ilustrasi pasangan pengantin di bawah lengkung bunga" }
-  ]
+  ],
+  "kutipan": {"teks": "Senja pertama yang kami lihat bersama ternyata bukan yang terakhir."},
+  "cerita": [
+    {"waktu": "2022", "judul": "Perjalanan pertama", "isi": "Tersesat di jalan menuju pantai, lalu tertawa sepanjang sore."},
+    {"waktu": "2026", "judul": "Sebuah janji", "isi": "Di pantai yang sama, kami memutuskan untuk pulang ke rumah yang sama."}
+  ],
+  "amplop": [
+    {"bank": "Bank Contoh", "nomor": "0000 0000 0000", "nama": "Data fiktif"}
+  ],
+  "penutup": "Sampai bertemu saat matahari terbenam."
 }
