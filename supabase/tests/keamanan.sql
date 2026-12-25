@@ -28,7 +28,7 @@ declare
 begin
   perform pg_temp.sebagai(1);
   insert into invitations (id, slug, tema, isi, aktif_sampai, kuota_tamu) values
-    (a, 'uji-a', 'floral', '{"pembuka":"A"}', now() + interval '30 days', 3),
+    (a, 'uji-a', 'floral', '{"pembuka":"A","amplop":[{"nomor":"1"}]}', now() + interval '30 days', 3),
     (b, 'uji-b', 'potret', '{"pembuka":"B"}', now() + interval '30 days', 300);
   insert into invitation_members values (a, '00000000-0000-4000-8000-000000000002'), (b, '00000000-0000-4000-8000-000000000003');
   insert into guests (invitation_id, nama) values (b, 'Tamu B');
@@ -67,6 +67,8 @@ begin
     and jsonb_array_length(j->'ucapan') = 1 and jsonb_array_length(j->'foto') = 1, 'membuka link tamu');
   j := buka_undangan('uji-a');
   perform pg_temp.cek(j->'tamu' = 'null' and j->'ucapan' = '[]', 'tanpa kode tidak ada data tamu');
+  perform pg_temp.cek(not (j->'isi') ? 'amplop' and (buka_undangan('uji-a', k)->'isi') ? 'amplop', 'rekening hanya lewat link tamu');
+  perform pg_temp.ditolak(format('select ubah_isi(%L, ''{}'')', a), 'anonim mengubah isi');
   for i in 1..9 loop perform kirim_rsvp('uji-a', k, false, null); end loop;
   perform pg_temp.cek(kirim_rsvp('uji-a', k, false, null) = 'terlalu_sering', 'batas kirim');
 
@@ -75,6 +77,10 @@ begin
   perform pg_temp.sebagai(2);
   perform pilih_tema(a, 'minimalis', '{"font":{"judul":"Lora"}}');
   perform pg_temp.cek((select tema from invitations) = 'minimalis', 'pilih tema dengan izin');
+  perform ubah_isi(a, '{"pembuka":"Baru"}');
+  perform pg_temp.cek((select isi->>'pembuka' from invitations) = 'Baru', 'ubah isi dengan izin');
+  perform pg_temp.ditolak(format('select ubah_isi(%L, ''{}'')', b), 'mengubah isi undangan lain');
+  perform pg_temp.ditolak('select * from private.calon_super_admin', 'membaca calon super admin');
   perform pg_temp.ditolak(format('insert into guests (invitation_id, nama) values (%L, ''E'')', a), 'izin tamu dicabut');
 
   perform pg_temp.sebagai(1);
@@ -85,6 +91,7 @@ begin
   perform pg_temp.sebagai(2);
   perform pg_temp.cek((select count(*) from guests) = 2, 'klien masih bisa membaca');
   perform pg_temp.ditolak(format('insert into guests (invitation_id, nama) values (%L, ''F'')', a), 'mengubah setelah kedaluwarsa');
+  perform pg_temp.ditolak(format('select ubah_isi(%L, ''{}'')', a), 'mengubah isi setelah kedaluwarsa');
 
   perform set_config('role', 'postgres', true);
   perform private.hapus_kedaluwarsa();

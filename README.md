@@ -2,7 +2,7 @@
 
 Undangan pernikahan digital: satu aplikasi, banyak tema, nama tamu otomatis, dan masa kedaluwarsa.
 
-**Status: tahap 2.** Link tamu, masa aktif, RSVP, dan ucapan sudah memakai database. Login dan dashboard belum ada.
+**Status: tahap 2.** Link tamu, masa aktif, RSVP, ucapan, login, dan dashboard sudah memakai database. Unggah foto belum ada.
 
 **Deploy:** `npm run build` membuat demo statis di `dist/`. `npx wrangler deploy` menjalankan tes, build, lalu mengunggahnya ke Cloudflare sesuai `wrangler.jsonc`.
 
@@ -20,14 +20,22 @@ Butuh Node.js 20 atau lebih baru, tanpa instalasi paket.
 - `contoh/`: gambar ilustrasi pengganti foto untuk undangan contoh.
 - `shared/`: format data, validasi, dan perakit halaman yang dipakai semua tema.
 - `shared/browser/`: CSS dan JavaScript yang berjalan di HP tamu.
-- `shared/tamu.js`: membaca daftar nama, membuat kode tamu, link, dan pesan WhatsApp. Belum punya halaman sendiri.
+- `shared/tamu.js`: membaca daftar nama, membuat kode tamu, link, dan pesan WhatsApp.
 - `docs/arsitektur.md`: peran, model data, dan penyimpanan foto.
+- `dashboard/`: halaman `/dashboard/` untuk super admin dan klien. Tanpa framework; semua izin ditegakkan di database.
+- `supabase/functions/kelola-klien/`: membuat akun klien dan sandi barunya, khusus super admin.
 - `src/worker.js`: melayani link tamu `/<slug>/<kode>` dan menyimpan RSVP.
 - `supabase/`: skema database dan uji keamanannya.
 - `docs/konsep-tema/index.html`: papan konsep tema berikutnya, bisa dibuka langsung di browser.
 - `scripts/dev.js`: server pratinjau lokal dengan tamu contoh.
 
+## Super admin
+
+Tambahkan emailnya (huruf kecil) ke tabel `private.calon_super_admin`, lalu buat akunnya di Supabase: Authentication, Users, Add user, dengan "Auto Confirm User" dicentang. Akun itu otomatis menjadi super admin. Pendaftaran umum sebaiknya dimatikan di Authentication, Sign In / Providers.
+
 ## Menambah klien
+
+Klien asli dibuat lewat dashboard. Bagian ini untuk undangan contoh di repo, dan menjelaskan format isinya.
 
 Salin salah satu berkas di `data/`, lalu ganti isinya. `slug` harus sama dengan nama berkas. Bagian `tampilan` opsional:
 

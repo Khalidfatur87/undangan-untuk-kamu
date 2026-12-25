@@ -1,5 +1,6 @@
 // Melayani link tamu: /<slug>/<kode>. Berkas statis di dist/ dilayani Cloudflare sebelum sampai ke sini.
 import { html } from '../shared/html.js';
+import { SUPABASE_KUNCI_PUBLIK, SUPABASE_URL } from '../shared/config.js';
 import { renderUndangan } from '../shared/render.js';
 
 const JALUR = /^\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\/([A-Za-z0-9]{1,20}))?\/?$/;
@@ -36,9 +37,9 @@ const json = (status, isi) =>
   new Response(JSON.stringify(isi), { status, headers: { ...KEAMANAN, 'content-type': 'application/json; charset=utf-8' } });
 
 async function panggil(env, fungsi, isi) {
-  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${fungsi}`, {
+  const r = await fetch(`${env.SUPABASE_URL ?? SUPABASE_URL}/rest/v1/rpc/${fungsi}`, {
     method: 'POST',
-    headers: { apikey: env.SUPABASE_KUNCI_PUBLIK, 'content-type': 'application/json' },
+    headers: { apikey: SUPABASE_KUNCI_PUBLIK, 'content-type': 'application/json' },
     body: JSON.stringify(isi),
     signal: AbortSignal.timeout(8000),
   });

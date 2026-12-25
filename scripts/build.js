@@ -3,6 +3,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { html } from '../shared/html.js';
 import { renderUndangan } from '../shared/render.js';
+import { SUPABASE_URL } from '../shared/config.js';
 import { TEMA } from '../themes/index.js';
 
 const AKAR = new URL('../', import.meta.url);
@@ -40,14 +41,26 @@ export async function build(tujuan = new URL('dist/', AKAR)) {
   const salin = (dari, ke = dari) => cp(new URL(dari, AKAR), new URL(ke, tujuan), { recursive: true });
 
   await tulis('index.html', katalog());
-  await tulis('_headers', '/*\n  X-Robots-Tag: noindex\n  X-Content-Type-Options: nosniff\n');
+  await tulis('_headers', `/*
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+/dashboard/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https:; connect-src ${SUPABASE_URL}; frame-src 'self' https://www.google.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  Cache-Control: no-cache
+/shared/*
+  Cache-Control: no-cache
+/themes/*
+  Cache-Control: no-cache
+`);
   for (const tema of Object.keys(TEMA)) {
     const data = JSON.parse(await readFile(new URL(`data/${DATA[tema] ?? 'raka-sekar'}.json`, AKAR), 'utf8'));
     await tulis(`demo/${tema}/index.html`, renderUndangan({ ...data, tema }, { tamu: TAMU }));
-    await salin(`themes/${tema}/style.css`);
-    if (TEMA[tema].skrip) await salin(`themes/${tema}/script.js`);
   }
-  await salin('shared/browser');
+  // Dashboard memakai perakit halaman yang sama untuk pratinjau, jadi modulnya ikut disalin.
+  await salin('dashboard');
+  await salin('shared');
+  await salin('themes');
   await salin('contoh');
   await salin('docs/konsep-tema/taman-anggrek', 'taman-anggrek');
   await rm(new URL('taman-anggrek/SUMBER.md', tujuan));

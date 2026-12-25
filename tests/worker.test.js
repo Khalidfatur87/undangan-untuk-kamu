@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import worker from '../src/worker.js';
 
-const env = { SUPABASE_URL: 'https://db.test', SUPABASE_KUNCI_PUBLIK: 'publik' };
+const env = { SUPABASE_URL: 'https://db.test' };
 const { slug, tema, ...isi } = JSON.parse(readFileSync(new URL('../data/raka-sekar.json', import.meta.url), 'utf8'));
 const aktif = {
   status: 'aktif', slug, tema, isi, tampilan: {}, foto: [],
