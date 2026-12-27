@@ -45,7 +45,7 @@ export async function build(tujuan = new URL('dist/', AKAR)) {
   X-Robots-Tag: noindex
   X-Content-Type-Options: nosniff
 /dashboard/*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https:; connect-src ${SUPABASE_URL}; frame-src 'self' https://www.google.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https:; connect-src 'self' ${SUPABASE_URL}; frame-src 'self' https://www.google.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
   Referrer-Policy: no-referrer
   Cache-Control: no-cache
 /shared/*

@@ -81,4 +81,19 @@ async function pastiAda(janji) {
 export const ubah = (jalur, isi) => pastiAda(minta(`/rest/v1/${jalur}`, { metode: 'PATCH', isi, header: { prefer: 'return=representation' } }));
 export const hapus = (jalur) => pastiAda(minta(`/rest/v1/${jalur}`, { metode: 'DELETE', header: { prefer: 'return=representation' } }));
 export const fungsi = (nama, isi) => minta(`/rest/v1/rpc/${nama}`, { metode: 'POST', isi });
+// Foto lewat Worker di alamat yang sama, bukan langsung ke Supabase.
+async function foto(kunci, opsi) {
+  const t = await token();
+  let r;
+  try { r = await fetch(`/foto/${kunci}`, { ...opsi, headers: { authorization: `Bearer ${t}` } }); } catch {
+    throw new SalahApi('Tidak bisa terhubung. Periksa koneksi internet, lalu coba lagi.', 0);
+  }
+  const d = await r.json().catch(() => null);
+  if (!r.ok) throw new SalahApi(d?.salah ?? 'Foto gagal diproses. Coba lagi.', r.status);
+  return d;
+}
+export const unggahFoto = (undangan, { isi, akhiran }, jenis, urutan = 0) =>
+  foto(`${undangan}/${crypto.randomUUID()}.${akhiran}?jenis=${jenis}&urutan=${urutan}`, { method: 'PUT', body: isi });
+export const hapusFoto = (kunci) => foto(kunci, { method: 'DELETE' });
+export const fotoAktif = async () => (await fetch('/foto/status').then((r) => r.json()).catch(() => null))?.aktif === true;
 export const kelolaKlien = (isi) => minta('/functions/v1/kelola-klien', { metode: 'POST', isi });

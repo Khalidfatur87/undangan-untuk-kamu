@@ -50,7 +50,7 @@ begin
   perform pg_temp.ditolak(format('select pilih_tema(%L, ''potret'', ''{}'')', a), 'pilih tema tanpa izin');
   perform pg_temp.ditolak(format('insert into photos (invitation_id, kunci, jenis) values (%L, %L, ''galeri'')', a, b || '/x.webp'), 'foto dari folder orang lain');
   insert into photos (invitation_id, kunci, jenis) values (a, a || '/x.webp', 'galeri');
-  perform pg_temp.ditolak('select * from private.foto_dihapus', 'membaca antrean foto');
+  perform pg_temp.ditolak(format('insert into photos (invitation_id, kunci, jenis) select %L, %L || g || ''.webp'', ''galeri'' from generate_series(1, 30) g', a, a || '/'), 'melewati batas foto');
   perform pg_temp.ditolak('select private.hapus_kedaluwarsa()', 'menjalankan penghapusan');
   select kode into k from guests where nama = 'Budi';
   perform pg_temp.cek(k ~ '^[A-HJ-NP-Za-km-z2-9]{10}$', 'bentuk kode');
@@ -58,6 +58,8 @@ begin
   perform pg_temp.sebagai(0);
   perform pg_temp.ditolak('select * from guests', 'anonim membaca tamu');
   perform pg_temp.ditolak('select * from invitations', 'anonim membaca undangan');
+  perform pg_temp.ditolak('select * from photos', 'anonim membaca daftar foto');
+  perform pg_temp.cek(foto_dipakai(array[a || '/x.webp', 'lain']) = jsonb_build_array(a || '/x.webp'), 'daftar foto yang dipakai');
   perform pg_temp.cek(kirim_rsvp('uji-a', 'salah', true, 1) = 'tidak_ada', 'kode salah');
   perform pg_temp.cek(kirim_rsvp('uji-b', k, true, 1) = 'tidak_ada', 'kode milik undangan lain');
   perform pg_temp.cek(kirim_rsvp('uji-a', k, true, 9) = 'tidak_valid', 'melebihi batas orang');
@@ -100,7 +102,7 @@ begin
   perform private.hapus_kedaluwarsa();
   perform pg_temp.cek(not exists (select 1 from guests where invitation_id = a)
     and exists (select 1 from invitations where id = b)
-    and exists (select 1 from private.foto_dihapus where kunci = a || '/x.webp'), 'penghapusan setelah masa simpan');
+    and foto_dipakai(array[a || '/x.webp']) = '[]', 'penghapusan setelah masa simpan');
 end $$;
 rollback;
 select 'semua lulus' as hasil;

@@ -2,7 +2,7 @@
 
 Undangan pernikahan digital: satu aplikasi, banyak tema, nama tamu otomatis, dan masa kedaluwarsa.
 
-**Status: tahap 2.** Link tamu, masa aktif, RSVP, ucapan, login, dan dashboard sudah memakai database. Unggah foto belum ada.
+**Status: tahap 2.** Link tamu, masa aktif, RSVP, ucapan, login, dan dashboard sudah memakai database. Unggah foto sudah ada, tetapi menunggu R2 diaktifkan.
 
 **Deploy:** `npm run build` membuat demo statis di `dist/`. `npx wrangler deploy` menjalankan tes, build, lalu mengunggahnya ke Cloudflare sesuai `wrangler.jsonc`.
 
@@ -25,9 +25,19 @@ Butuh Node.js 20 atau lebih baru, tanpa instalasi paket.
 - `dashboard/`: halaman `/dashboard/` untuk super admin dan klien. Tanpa framework; semua izin ditegakkan di database.
 - `supabase/functions/kelola-klien/`: membuat akun klien dan sandi barunya, khusus super admin.
 - `src/worker.js`: melayani link tamu `/<slug>/<kode>` dan menyimpan RSVP.
+- `src/foto.js`: menerima, menampilkan, dan membersihkan foto di R2.
 - `supabase/`: skema database dan uji keamanannya.
 - `docs/konsep-tema/index.html`: papan konsep tema berikutnya, bisa dibuka langsung di browser.
 - `scripts/dev.js`: server pratinjau lokal dengan tamu contoh.
+
+## Mengaktifkan unggah foto
+
+Foto disimpan di Cloudflare R2. Aktifkan R2 di dashboard Cloudflare, buat bucket privat bernama `foto-undangan`, lalu tambahkan ke `wrangler.jsonc`:
+
+    "r2_buckets": [{ "binding": "FOTO", "bucket_name": "foto-undangan" }],
+    "triggers": { "crons": ["17 20 * * *"] }
+
+Jangan ditambahkan sebelum bucket-nya ada, karena deploy akan gagal. Jadwal harian itu menghapus berkas yang sudah tidak tercatat di database.
 
 ## Super admin
 

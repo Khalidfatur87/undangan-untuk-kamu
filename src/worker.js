@@ -1,7 +1,9 @@
 // Melayani link tamu: /<slug>/<kode>. Berkas statis di dist/ dilayani Cloudflare sebelum sampai ke sini.
 import { html } from '../shared/html.js';
 import { SUPABASE_KUNCI_PUBLIK, SUPABASE_URL } from '../shared/config.js';
+import { pasangFoto } from '../shared/foto.js';
 import { renderUndangan } from '../shared/render.js';
+import { bersihkanFoto, layaniFoto } from './foto.js';
 
 const JALUR = /^\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\/([A-Za-z0-9]{1,20}))?\/?$/;
 const JALUR_RSVP = /^\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([A-Za-z0-9]{1,20})\/rsvp$/;
@@ -47,14 +49,14 @@ async function panggil(env, fungsi, isi) {
   return r.json();
 }
 
-async function bukaUndangan(env, slug, kode) {
+async function bukaUndangan(env, asal, slug, kode) {
   const u = await panggil(env, 'buka_undangan', { slug_undangan: slug, kode_tamu: kode ?? null });
   if (u.status !== 'aktif') return halamanPesan(Object.hasOwn(PESAN, u.status) ? u.status : 'gangguan');
   // Link dengan kode yang salah tidak dibuka sebagai undangan umum, supaya salah salin cepat ketahuan.
   if (kode && !u.tamu) return halamanPesan('tidak_ada');
-  const data = { ...u.isi, slug: u.slug, tema: u.tema, tampilan: u.tampilan };
+  const data = { ...pasangFoto(u.isi, u.foto), slug: u.slug, tema: u.tema, tampilan: u.tampilan };
   const rsvp = u.tamu ? { batas: u.tamu.batas_orang, jawaban: u.tamu.rsvp, ucapan: u.ucapan } : { tanpaKode: true };
-  const isi = renderUndangan(data, { tamu: u.tamu?.nama, rsvp });
+  const isi = renderUndangan(data, { tamu: u.tamu?.nama, rsvp, asal });
   return new Response(isi, { headers: { ...KEAMANAN, 'content-type': 'text/html; charset=utf-8' } });
 }
 
@@ -75,7 +77,9 @@ async function simpanRsvp(permintaan, env, slug, kode) {
 
 export default {
   async fetch(permintaan, env) {
-    const { pathname } = new URL(permintaan.url);
+    const url = new URL(permintaan.url);
+    const { pathname } = url;
+    if (pathname.startsWith('/foto/')) return layaniFoto(permintaan, env, url);
     const rsvp = pathname.match(JALUR_RSVP);
     try {
       if (rsvp) {
@@ -83,11 +87,14 @@ export default {
       }
       const cocok = pathname.match(JALUR);
       if (!cocok || !['GET', 'HEAD'].includes(permintaan.method)) return halamanPesan('tidak_ada');
-      return await bukaUndangan(env, cocok[1], cocok[2]);
+      return await bukaUndangan(env, url.origin, cocok[1], cocok[2]);
     } catch (e) {
       // Alamat tidak dicatat karena memuat kode tamu.
       console.error(e.message);
       return rsvp ? json(503, { hasil: 'gangguan' }) : halamanPesan('gangguan');
     }
+  },
+  async scheduled(_, env) {
+    console.log(`Foto dibersihkan: ${await bersihkanFoto(env)}`);
   },
 };

@@ -6,7 +6,7 @@ import { skalaFont, susunanFont, urlFont } from './font.js';
 import { acaraPertama, tanggalPanjang } from './format.js';
 import { TEMA } from '../themes/index.js';
 
-export function renderUndangan(data, { tamu, rsvp } = {}) {
+export function renderUndangan(data, { tamu, rsvp, asal } = {}) {
   const salah = periksaUndangan(data, Object.keys(TEMA));
   if (salah.length) throw new Error(`Data undangan tidak valid:\n- ${salah.join('\n- ')}`);
 
@@ -23,6 +23,8 @@ export function renderUndangan(data, { tamu, rsvp } = {}) {
     return tema.bungkus ? tema.bungkus(umum) : umum;
   };
 
+  // WhatsApp hanya bisa mengambil gambar pratinjau dari alamat lengkap.
+  const pratinjau = asal && data.fotoSampul?.startsWith('/') ? asal + data.fotoSampul : data.fotoSampul;
   const pasangan = data.mempelai.map((m) => m.panggilan).join(' & ');
   const utama = acaraPertama(data.acara);
   const tanggal = tanggalPanjang(utama.mulai, utama.zona);
@@ -46,7 +48,7 @@ export function renderUndangan(data, { tamu, rsvp } = {}) {
 <meta property="og:title" content="${judul}">
 <meta property="og:description" content="${ringkasan}">
 <meta property="og:type" content="website">
-${data.fotoSampul?.startsWith('https://') && html`<meta property="og:image" content="${data.fotoSampul}">`}
+${/^https?:/.test(pratinjau ?? '') && html`<meta property="og:image" content="${pratinjau}">`}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${urlFont(Object.values(font))}">
 <link rel="stylesheet" href="/shared/browser/dasar.css">

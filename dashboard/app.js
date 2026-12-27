@@ -1,4 +1,5 @@
 import * as api from './api.js';
+import { kecilkan } from './foto.js';
 import { html } from '/shared/html.js';
 import { ZONA, tanggalPanjang } from '/shared/format.js';
 import { FONT, PASANGAN_FONT, fontUntuk, susunanFont, urlFont } from '/shared/font.js';
@@ -6,6 +7,7 @@ import { WARNA, periksaUndangan } from '/shared/validasi.js';
 import { renderUndangan } from '/shared/render.js';
 import { bacaDaftarNama, buatPesan, linkTamu, linkWhatsApp } from '/shared/tamu.js';
 import { buatSlug, csvTamu, gabungWaktu, isiAwal, pasang, pisahWaktu, rapikanIsi } from '/shared/draf.js';
+import { alamatFoto, pasangFoto } from '/shared/foto.js';
 import { TEMA } from '/themes/index.js';
 
 const app = document.getElementById('app');
@@ -28,6 +30,10 @@ function beriKabar(teks) {
   clearTimeout(jamKabar);
   jamKabar = setTimeout(() => { kabar.textContent = ''; }, 4500);
 }
+
+// Untuk pekerjaan panjang: pesan tetap tampil sampai diganti.
+const kabarTetap = (teks) => { clearTimeout(jamKabar); kabar.textContent = teks; };
+const GALERI_MAKS = 20;
 
 const TERJEMAH = {
   23505: 'Data itu sudah ada. Pakai nama atau alamat lain.',
@@ -289,7 +295,7 @@ ${draf.mempelai.map((m, i) => butir('mempelai', i, html`${teks('Nama panggilan',
     amplop: () => ({ bank: '', nomor: '', nama: '' }),
   };
   const BATAS = { acara: 10, cerita: 10, amplop: 5 };
-  const data = () => ({ ...rapikanIsi(draf), slug: u.slug, tema: u.tema, tampilan: u.tampilan });
+  const data = () => ({ ...pasangFoto(rapikanIsi(draf), u.photos), slug: u.slug, tema: u.tema, tampilan: u.tampilan });
 
   return {
     isi: html`${tombolGanti}<div class="sunting" data-lihat="isi"><form novalidate><div class="sunting-isi daftar">${kolom()}</div><p class="salah" role="alert" data-salah></p>${batangSimpan('Simpan isi')}</form>${bingkaiPratinjau}</div>`,
@@ -366,7 +372,7 @@ function tabTampilan(u, izin) {
         document.head.append(l);
       }
       pasangGanti();
-      const segarkan = pratinjau(() => ({ ...u.isi, slug: u.slug, tema, tampilan: t }));
+      const segarkan = pratinjau(() => ({ ...pasangFoto(u.isi, u.photos), slug: u.slug, tema, tampilan: t }));
       const wadah = $('.sunting-isi');
       const ulang = () => {
         const fokus = document.activeElement?.name;
@@ -399,11 +405,78 @@ function tabTampilan(u, izin) {
   };
 }
 
+/* ---------- foto ---------- */
+
+async function tabFoto(u, izin) {
+  if (!izin.foto) return { isi: html`<p>Foto diatur oleh pengelola. Hubungi pengelola jika ingin menggantinya.</p>` };
+  if (!await api.fotoAktif()) return { isi: html`<p>Unggah foto belum aktif. ${profil.peran === 'super_admin' ? 'Sambungkan dulu penyimpanan R2 di Cloudflare; langkahnya ada di README.' : 'Hubungi pengelola.'}</p>` };
+  const tempat = [['sampul', 'Foto sampul', 'Foto tegak, wajah di tengah atas'], ...u.isi.mempelai.map((m, i) => [`mempelai${i + 1}`, `Foto ${m.panggilan}`, 'Foto sendiri, setengah badan'])];
+  const galeri = u.photos.filter((f) => f.jenis === 'galeri');
+  const masukan = (jenis, label, banyak) => html`<label class="tombol unggah">${label}<input type="file" accept="image/jpeg,image/png,image/webp" data-unggah="${jenis}"${banyak && html` multiple`}></label>`;
+  return {
+    isi: html`<section class="kartu"><h2>Foto utama</h2><div class="foto-daftar">${tempat.map(([jenis, label, bantu]) => {
+      const f = u.photos.findLast((x) => x.jenis === jenis);
+      return html`<div class="foto-butir"><h3>${label}</h3>${f ? html`<img src="${alamatFoto(f.kunci)}" alt="${label}">` : html`<p class="foto-kosong">${bantu}</p>`}
+${masukan(jenis, f ? 'Ganti foto' : 'Pilih foto')}${f && html`<button type="button" class="bahaya" data-hapus-foto="${jenis}">Hapus</button>`}</div>`;
+    })}</div></section>
+<section class="kartu"><div class="baris antara"><h2>Galeri</h2>${masukan('galeri', 'Tambah foto', true)}</div>
+<p class="redup">Paling banyak ${GALERI_MAKS} foto. Foto otomatis dikecilkan supaya undangan cepat terbuka. ${galeri.length} foto terpasang.</p>
+${galeri.length > 0 && html`<ul class="foto-daftar daftar">${galeri.map((f, i) => html`<li class="foto-butir"><img src="${alamatFoto(f.kunci)}" alt="Foto galeri ${i + 1}" loading="lazy">
+${i > 0 && html`<button type="button" data-maju="${i}">Pindah ke depan</button>`}<button type="button" class="bahaya" data-hapus-galeri="${i}">Hapus</button></li>`)}</ul>`}</section>`,
+    pasang() {
+      for (const x of $$('[data-unggah]')) x.addEventListener('change', () => kerjakan(x, async () => {
+        const jenis = x.dataset.unggah;
+        let berkas = [...x.files];
+        if (!berkas.length) return;
+        const muat = GALERI_MAKS - galeri.length;
+        const lebih = jenis === 'galeri' ? Math.max(0, berkas.length - muat) : 0;
+        if (lebih) berkas = berkas.slice(0, muat);
+        const lama = u.photos.filter((f) => f.jenis === jenis);
+        let urutan = Math.max(0, ...galeri.map((f) => f.urutan));
+        const gagal = [];
+        let berhasil = 0;
+        for (const b of berkas) {
+          kabarTetap(`Mengunggah ${berhasil + gagal.length + 1} dari ${berkas.length}…`);
+          try {
+            urutan += 1;
+            await api.unggahFoto(u.id, await kecilkan(b), jenis, jenis === 'galeri' ? urutan : 0);
+            berhasil += 1;
+          } catch (e) {
+            if (e.status === 401) throw e;
+            gagal.push(e.message);
+            if (e.status === 0 || e.status === 403 || e.status === 409) break;
+          }
+        }
+        // Foto lama baru dihapus setelah penggantinya tersimpan.
+        if (jenis !== 'galeri' && berhasil) for (const f of lama) await api.hapusFoto(f.kunci).catch(() => {});
+        await tampil();
+        const catatan = berhasil ? [`${berhasil} foto tersimpan.`] : [];
+        if (lebih) catatan.push(`${lebih} foto dilewati karena galeri penuh.`);
+        beriKabar([...catatan, ...gagal].join(' '));
+      }));
+      const buang = (b, foto) => kerjakan(b, async () => {
+        if (!await pastikan('Hapus foto ini?', 'Foto langsung hilang dari undangan.', 'Hapus foto')) return;
+        for (const f of foto) await api.hapusFoto(f.kunci);
+        await tampil();
+      });
+      for (const b of $$('[data-hapus-foto]')) b.addEventListener('click', () => buang(b, u.photos.filter((f) => f.jenis === b.dataset.hapusFoto)));
+      for (const b of $$('[data-hapus-galeri]')) b.addEventListener('click', () => buang(b, [galeri[b.dataset.hapusGaleri]]));
+      for (const b of $$('[data-maju]')) b.addEventListener('click', () => kerjakan(b, async () => {
+        const baru = [...galeri];
+        const i = Number(b.dataset.maju);
+        [baru[i - 1], baru[i]] = [baru[i], baru[i - 1]];
+        for (const [n, f] of baru.entries()) if (f.urutan !== n + 1) await api.ubah(`photos?id=eq.${f.id}`, { urutan: n + 1 });
+        await tampil();
+      }));
+    },
+  };
+}
+
 /* ---------- pengaturan, khusus super admin ---------- */
 
 const IZIN = {
   klien_kelola_tamu: 'Mengelola daftar tamu', klien_ubah_isi: 'Mengubah isi undangan',
-  klien_pilih_tema: 'Memilih tema, warna, dan font',
+  klien_pilih_tema: 'Memilih tema, warna, dan font', klien_kelola_foto: 'Mengunggah foto',
 };
 
 async function tabPengaturan(u) {
@@ -468,15 +541,15 @@ async function tabPengaturan(u) {
 
 /* ---------- navigasi ---------- */
 
-const TAB = { tamu: ['Tamu', tabTamu], isi: ['Isi', tabIsi], tampilan: ['Tampilan', tabTampilan], pengaturan: ['Pengaturan', tabPengaturan] };
+const TAB = { tamu: ['Tamu', tabTamu], isi: ['Isi', tabIsi], foto: ['Foto', tabFoto], tampilan: ['Tampilan', tabTampilan], pengaturan: ['Pengaturan', tabPengaturan] };
 
 async function tampilUndangan(id, tab) {
-  const [u] = await api.baca(`invitations?select=*&id=eq.${encodeURIComponent(id)}`);
+  const [u] = await api.baca(`invitations?select=*,photos(id,kunci,jenis,alt,urutan,dibuat)&photos.order=urutan,dibuat&id=eq.${encodeURIComponent(id)}`);
   if (!u) return { isi: html`<h1>Undangan tidak ditemukan</h1><p><a href="#/">Kembali ke daftar undangan</a></p>` };
   const admin = profil.peran === 'super_admin';
   const berlaku = Date.now() < Date.parse(u.aktif_sampai);
   const boleh = (k) => admin || (berlaku && u[k]);
-  const izin = { tamu: boleh('klien_kelola_tamu'), isi: boleh('klien_ubah_isi'), tema: boleh('klien_pilih_tema'), ucapan: admin || berlaku };
+  const izin = { tamu: boleh('klien_kelola_tamu'), isi: boleh('klien_ubah_isi'), tema: boleh('klien_pilih_tema'), foto: boleh('klien_kelola_foto'), ucapan: admin || berlaku };
   const daftarTab = Object.keys(TAB).filter((k) => k !== 'pengaturan' || admin);
   const pilih = daftarTab.includes(tab) ? tab : 'tamu';
   const isi = await TAB[pilih][1](u, izin);
