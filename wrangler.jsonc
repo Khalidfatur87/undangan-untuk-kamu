@@ -4,5 +4,8 @@
   "compatibility_date": "2026-12-01",
   "build": { "command": "npm test && npm run build" },
   "assets": { "directory": "./dist" },
+  "r2_buckets": [{ "binding": "FOTO", "bucket_name": "foto-undangan" }],
+  // Pembersihan foto harian, 03.17 WIB.
+  "triggers": { "crons": ["17 20 * * *"] },
   "observability": { "enabled": true, "logs": { "invocation_logs": false } }
 }
