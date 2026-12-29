@@ -32,7 +32,7 @@ Butuh Node.js 20 atau lebih baru, tanpa instalasi paket.
 
 ## Penyimpanan foto
 
-Foto disimpan di bucket R2 privat `foto-undangan`, tersambung lewat `wrangler.jsonc`. Bucket harus ada sebelum deploy. Jadwal harian menghapus berkas yang sudah tidak tercatat di database.
+Foto disimpan di bucket R2 privat `foto-undangan`, tersambung lewat `wrangler.jsonc`. Bucket harus ada sebelum deploy, dan token build Cloudflare harus punya izin R2. Tanpa keduanya deploy gagal dan versi lama tetap tayang. Jadwal harian menghapus berkas yang sudah tidak tercatat di database.
 
 ## Super admin
 
